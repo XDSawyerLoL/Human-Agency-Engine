@@ -1,0 +1,56 @@
+/* Section « L'équipe » de la page d'accueil (fondateur + agents IA). */
+.qs-team.qs-team{position:relative;overflow:hidden;background:#070c20;color:#f4f7fb;padding:120px 24px;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.qs-team .qs-team__glow{position:absolute;top:-260px;right:-200px;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(50,134,255,.18) 0%,rgba(50,134,255,0) 70%);pointer-events:none}
+.qs-team .qs-team__inner{position:relative;max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+.qs-team .qs-team__head{display:flex;flex-wrap:wrap;gap:32px 64px;align-items:flex-end;justify-content:space-between}
+.qs-team .qs-team__titles{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.qs-team .qs-team__kicker{font-size:11px;font-weight:800;letter-spacing:1.9px;text-transform:uppercase;color:#85c8ff}
+.qs-team .qs-team__title{margin:0;font-size:clamp(36px,5vw,54px);line-height:1.04;font-weight:800;letter-spacing:-.045em;color:#fff}
+.qs-team .qs-team__title span{color:#85c8ff}
+.qs-team .qs-team__lead{flex:1 1 360px;min-width:0;max-width:440px;margin:0;font-size:17px;line-height:1.6;color:#a9b6cb}
+
+.qs-team .qs-founder{display:flex;flex-wrap:wrap;align-items:center;gap:24px 32px;padding:28px 32px;border-radius:28px;background:linear-gradient(120deg,rgba(50,134,255,.16),rgba(155,103,255,.10));border:1px solid rgba(133,200,255,.28)}
+.qs-team .qs-founder__avatar{flex:none;width:76px;height:76px;border-radius:50%;background:#3286ff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;letter-spacing:-.5px;color:#fff;box-shadow:0 0 0 6px rgba(50,134,255,.18)}
+.qs-team .qs-founder__id{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.qs-team .qs-founder__name{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.qs-team .qs-founder h3{margin:0;font-size:24px;font-weight:700;letter-spacing:-.6px;color:#fff}
+.qs-team .qs-founder__role{margin:0;font-size:15px;color:#a9b6cb}
+.qs-team .qs-founder__quote{flex:1 1 320px;min-width:0;margin:0;font-size:20px;line-height:1.45;font-weight:500;letter-spacing:-.3px;color:#f4f7fb}
+.qs-team .qs-badge{font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.qs-team .qs-badge--human{color:#070c20;background:#f4f7fb}
+.qs-team .qs-badge--ai{color:#c9d4e6;border:1px solid rgba(255,255,255,.18)}
+
+.qs-team .qs-team__agents{display:flex;flex-direction:column;gap:18px}
+.qs-team .qs-legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0;padding:0;list-style:none;font-size:13px;font-weight:600;color:#a9b6cb}
+.qs-team .qs-legend li{display:inline-flex;align-items:center;gap:8px}
+.qs-team .qs-legend li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.qs-team .qs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:16px}
+.qs-team .qs-agent{display:flex;flex-direction:column;gap:14px;min-height:236px;box-sizing:border-box;padding:24px 22px;border-radius:22px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+.qs-team .qs-agent__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qs-team .qs-agent__avatar{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;letter-spacing:-.3px;color:var(--c);background:var(--bg);box-shadow:inset 0 0 0 1px var(--ring)}
+.qs-team .qs-agent h3{margin:0 0 4px;font-size:18px;font-weight:700;letter-spacing:-.4px;color:#fff}
+.qs-team .qs-agent__role{margin:0;font-size:14px;line-height:1.4;color:#a9b6cb}
+.qs-team .qs-agent__motto{margin:auto 0 0;font-size:14px;line-height:1.45;font-style:italic;color:var(--c)}
+.qs-team .p-pilotage{--c:#4aa8ff;--bg:rgba(74,168,255,.14);--ring:rgba(74,168,255,.45)}
+.qs-team .p-produit{--c:#21d7ff;--bg:rgba(33,215,255,.14);--ring:rgba(33,215,255,.45)}
+.qs-team .p-confiance{--c:#b49cff;--bg:rgba(180,156,255,.14);--ring:rgba(180,156,255,.45)}
+.qs-team .p-croissance{--c:#ffd17a;--bg:rgba(255,209,122,.14);--ring:rgba(255,209,122,.45)}
+
+.qs-team .qs-principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.qs-team .qs-principle{display:flex;flex-direction:column;gap:10px;padding:26px 28px;border-radius:22px;background:#0d1530;border:1px solid rgba(255,255,255,.08)}
+.qs-team .qs-principle svg{width:22px;height:22px;stroke:#85c8ff}
+.qs-team .qs-principle h3{margin:0;font-size:17px;font-weight:700;color:#fff}
+.qs-team .qs-principle p{margin:0;font-size:14px;line-height:1.55;color:#a9b6cb}
+.qs-team .qs-team__note{margin:0;font-size:13px;line-height:1.5;color:#8d9aae}
+
+@media (max-width:640px){
+  .qs-team.qs-team{padding:88px 20px}
+  .qs-team .qs-team__inner{gap:40px}
+  .qs-team .qs-founder{padding:24px}
+  .qs-team .qs-founder__quote{font-size:18px}
+  .qs-team .qs-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .qs-team .qs-agent{padding:20px 16px;min-height:0}
+  .qs-team .qs-agent__top{gap:6px}
+  .qs-team .qs-agent__avatar{width:44px;height:44px;font-size:15px}
+  .qs-team .qs-badge--ai{padding:4px 7px;letter-spacing:.8px}
+}
