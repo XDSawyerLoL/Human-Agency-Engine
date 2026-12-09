@@ -13,7 +13,7 @@
 .qs-team .qs-founder__avatar{flex:none;width:76px;height:76px;border-radius:50%;background:#3286ff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;letter-spacing:-.5px;color:#fff;box-shadow:0 0 0 6px rgba(50,134,255,.18)}
 .qs-team .qs-founder__id{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:6px}
 .qs-team .qs-founder__name{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.qs-team .qs-founder h3{margin:0;font-size:24px;font-weight:700;letter-spacing:-.6px;color:#fff}
+.qs-team .qs-founder h2,.qs-team .qs-founder h3{margin:0;font-size:24px;font-weight:700;letter-spacing:-.6px;color:#fff}
 .qs-team .qs-founder__role{margin:0;font-size:15px;color:#a9b6cb}
 .qs-team .qs-founder__quote{flex:1 1 320px;min-width:0;margin:0;font-size:20px;line-height:1.45;font-weight:500;letter-spacing:-.3px;color:#f4f7fb}
 .qs-team .qs-badge{font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:5px 9px;border-radius:999px;white-space:nowrap}
@@ -53,4 +53,21 @@
   .qs-team .qs-agent__top{gap:6px}
   .qs-team .qs-agent__avatar{width:44px;height:44px;font-size:15px}
   .qs-team .qs-badge--ai{padding:4px 7px;letter-spacing:.8px}
+}
+
+/* Page /equipe/ : portraits et pôles */
+.qs-team.qs-team--page{padding-top:140px}
+.qs-team .qs-pole{display:flex;flex-direction:column;gap:18px}
+.qs-team .qs-pole__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.qs-team .qs-pole__head h2{margin:0;display:inline-flex;align-items:center;gap:10px;font-size:24px;font-weight:700;letter-spacing:-.5px;color:#fff}
+.qs-team .qs-pole__head h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.qs-team .qs-pole__head p{margin:0;font-size:15px;color:#a9b6cb}
+.qs-team .qs-grid--page{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.qs-team .qs-agent__portrait{flex:none;width:88px;height:88px;border-radius:50%;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px var(--ring),0 0 0 6px rgba(255,255,255,.04)}
+.qs-team .qs-agent__portrait img{display:block;width:100%;height:100%}
+.qs-team .qs-agent__mission{margin:0;font-size:14px;line-height:1.5;color:#c9d4e6}
+@media (max-width:640px){
+  .qs-team.qs-team--page{padding-top:110px}
+  .qs-team .qs-grid--page{grid-template-columns:1fr}
+  .qs-team .qs-agent__portrait{width:72px;height:72px}
 }

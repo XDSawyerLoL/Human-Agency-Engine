@@ -5,7 +5,8 @@ document.documentElement.dataset.quanticSiteNav='1';
 const links=[
   {label:'Services',href:'/services/'},
   {label:'Offres & tarifs',href:'/plans/'},
-  {label:"L’entreprise",href:'/entreprise/'}
+  {label:"L’entreprise",href:'/entreprise/'},
+  {label:'Équipe',href:'/equipe/'}
 ];
 const families=[
  {title:'Identité & sécurité',items:[['Quantic ID','/quantic/','identity-vault-mark.svg'],['Quantic Network','/downloads/#network','quantic-sillage-mark.svg']]},
@@ -36,7 +37,7 @@ function init(){
        </div>
      </details>
      ${link(links[1])}
-     ${link(links[2])}
+     ${link(links[2])}${link(links[3])}
    </nav>
    <div class="qs-site-actions"><a class="qs-site-id" href="/quantic/">Quantic ID</a><a class="qs-site-contact" href="/contact/">Parler d'un projet <span aria-hidden="true">↗</span></a></div>
    <button class="qs-site-menu-toggle" type="button" aria-controls="qs-site-mobile-panel" aria-expanded="false" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
@@ -47,7 +48,7 @@ function init(){
      <div class="qs-site-mobile-products"><a href="/ecosystem/">Tous les produits →</a>${productsMarkup()}<a href="/downloads/">Téléchargements & versions</a></div>
    </details>
    ${link(links[1])}
-   ${link(links[2])}
+   ${link(links[2])}${link(links[3])}
    <a href="/quantic/">Quantic ID</a>
    <a class="qs-site-mobile-contact" href="/contact/">Parler d'un projet ↗</a>
  </nav>`;
