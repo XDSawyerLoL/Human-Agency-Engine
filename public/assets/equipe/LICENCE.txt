@@ -1,2 +1,4 @@
 Portraits illustrés générés avec DiceBear, style « Notionists » de Zoish, publié sous licence CC0 1.0 (domaine public).
 https://creativecommons.org/publicdomain/zero/1.0/
+
+Les fichiers .jpg sont des portraits fictifs générés par IA (Gemini). Les illustrations ci-dessus ne concernent plus que les .svg.
