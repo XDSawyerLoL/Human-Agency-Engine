@@ -1,62 +1,367 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#09132c">
-  <title>Quantic ID — Quantic Sillage</title><meta name="description" content="Quantic ID — le point d’entrée sécurisé de l’écosystème Quantic Sillage.">
-  <link rel="stylesheet" href="/quantic.css?v=2.0" media="not all">
-  <link rel="stylesheet" href="/quantic-unified.css?v=3.0" media="not all">
-  <link rel="stylesheet" href="/quantic-finish-v4.css?v=4.1" media="not all">
-  <link rel="stylesheet" href="/quantic-premium-v5.css?v=5.0" media="not all">
-  <link rel="stylesheet" href="/quantic-system-v6.css?v=6.0">
-  <link rel="stylesheet" href="/brand-2026.css?v=20260922.5">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f8ff">
+  <title>Quantic ID — Le futur de l'identité sur Internet · Quantic Sillage</title>
+  <meta name="description" content="Quantic ID et Identity Vault : connexion sans mot de passe, profil éphémère local et infrastructure européenne de confiance numérique.">
   <link rel="icon" type="image/svg+xml" href="/assets/brand-2026/quantic-sillage-mark.svg?v=20260919.9">
-<link rel="stylesheet" href="/site-nav.css?v=20261013.5">
-<link rel="stylesheet" href="/quantic-product-unity.css?v=20261013.1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/quantic/quantic-hub.css?v=20261211.2">
 </head>
-<body class="q-body q-premium" data-status-endpoint="/api/quantic-portal/status">
-<div class="q-noise" aria-hidden="true"></div>
-<header class="q-topbar q-brand2026-topbar">
-  <nav class="q-shell q-nav" aria-label="Navigation principale">
-    <a class="q-brand q-brand2026-lockup" href="/" aria-label="Quantic Sillage — accueil">
-      <img class="q-brand-logo" src="/assets/brand-2026/quantic-sillage-mark.svg?v=20260919.9" alt="">
-      <span class="q-brand-copy"><strong>Quantic</strong><strong>Sillage</strong></span>
-    </a>
-    <div class="q-links q-brand2026-links">
-      <a class="q-app-nav " href="/vision/" ><img class="q-menu-app-icon" src="/assets/brand-2026/vision-mark.svg?v=20260919.9" alt=""><span>Vision</span></a>
-      <a class="q-app-nav " href="/mail/" ><img class="q-menu-app-icon" src="/assets/brand-2026/mail-mark.svg?v=20260919.9" alt=""><span>Mail</span></a>
-      <a class="q-app-nav " href="/pulse/" ><img class="q-menu-app-icon" src="/assets/brand-2026/zoon-mark.svg?v=20260922.5" alt=""><span>SOCIAL</span></a>
-      <a class="q-app-nav " href="/news/" ><img class="q-menu-app-icon" src="/assets/brand-2026/news-mark.svg?v=20260919.9" alt=""><span>News</span></a>
-      <a href="/downloads/"><span>Produits &amp; outils</span></a>
-      <a class="q-nav-cta" href="/quantic/" aria-current="page">Quantic ID</a>
-    </div>
-  </nav>
-</header>
-<main class="q-shell qid-page">
-  <section class="qid-hero">
-    <p class="q-kicker">QUANTIC ID</p>
-    <h1>Votre identité.<br>Votre point d’entrée.</h1>
-    <p><strong>Quantic ID est la clé de l’environnement Quantic.</strong> Identity Vault conserve la preuve sur votre appareil ; Sillage ne reçoit jamais votre clé privée. Vision et Mail exigent une session Quantic ID validée, tandis que les services publics restent consultables sans exposer votre secret.</p>
-    <div class="qid-state" data-quantic-id-state="checking">
-      <span class="qid-state-dot"></span>
-      <div><strong data-quantic-id-title>Recherche de Quantic ID…</strong><span data-quantic-id-detail>Vérification du logiciel d’identité sur ce PC.</span></div>
-    </div>
-    <div class="q-actions"><button class="q-button" type="button" data-quantic-id-retry>Relancer la détection</button><a class="q-button secondary" href="/downloads/#identity-vault">Télécharger Identity Vault</a></div>
-  </section>
-  <section class="q-section" id="identity-vault"><div class="q-band q-identity-band"><img class="q-identity-band-icon" src="/assets/brand-2026/identity-vault-mark.svg?v=20260919.9" alt=""><div><strong>Quantic Identity Vault</strong><p>Installez le compagnon sur ce PC ou emportez la version portable sur une clé USB. Quantic Vision et Quantic Mail ne s’ouvrent que lorsqu’une identité active est détectée.</p></div><a class="q-button" href="/downloads/#identity-vault">Télécharger Identity Vault ↓</a></div></section><section class="q-section">
-    <div class="q-section-head"><div><p class="q-kicker">APPLICATIONS</p><h2>Entrez depuis votre identité.</h2></div><p class="q-section-copy">Vision et Mail sont des espaces privés. SOCIAL reste lisible publiquement, mais son authentification passe par Quantic ID.</p></div>
-    <div class="q-grid qid-app-grid" data-quantic-id-apps>
-      <a class="q-card vision is-locked" href="/vision/" data-quantic-id-app="vision" aria-disabled="true"><span class="q-card-icon q-card-logo-wrap" aria-hidden="true"><img src="/assets/brand-2026/vision-mark.svg?v=20260919.9" alt=""></span><span class="q-card-meta">Quantic ID requis</span><h3>Quantic Vision</h3><p>Observer, anticiper et vérifier.</p><span class="q-card-link">Ouvrir →</span></a>
-      <a class="q-card mail is-locked" href="/mail/" data-quantic-id-app="mail" aria-disabled="true"><span class="q-card-icon q-card-logo-wrap" aria-hidden="true"><img src="/assets/brand-2026/mail-mark.svg?v=20260919.9" alt=""></span><span class="q-card-meta">Quantic ID requis</span><h3>Quantic Mail</h3><p>Messagerie protégée par l’identité locale.</p><span class="q-card-link">Vérifier Quantic ID →</span></a>
-      <a class="q-card zoon" href="/pulse/" data-quantic-id-app="pulse"><span class="q-card-icon q-card-logo-wrap" aria-hidden="true"><img src="/assets/brand-2026/zoon-mark.svg?v=20260922.5" alt=""></span><span class="q-card-meta">social</span><h3>SOCIAL</h3><p>Publier et suivre les conversations.</p><span class="q-card-link">Ouvrir →</span></a>
-      <a class="q-card news" href="/news/" data-quantic-id-app="news"><span class="q-card-icon q-card-logo-wrap" aria-hidden="true"><img src="/assets/brand-2026/news-mark.svg?v=20260919.9" alt=""></span><span class="q-card-meta">information</span><h3>Quantic News</h3><p>Suivre les signaux technologiques et l’innovation.</p><span class="q-card-link">Ouvrir →</span></a>
-      <a class="q-card gekko" href="/gekko/"><span class="q-card-icon q-card-logo-wrap" aria-hidden="true"><img src="/assets/brand-2026/gekko-mark.svg?v=20261013.4" alt=""></span><span class="q-card-meta">navigateur</span><h3>GEKKO</h3><p>Navigateur expérimental GEKKO, version Windows Preview 2.4.</p><span class="q-card-link">Télécharger →</span></a>
-      <a class="q-card os" href="/downloads/#quantic-os"><span class="q-card-icon q-card-logo-wrap" aria-hidden="true"><img src="/assets/brand-2026/os-mark.svg?v=20260919.9" alt=""></span><span class="q-card-meta">système</span><h3>Quantic OS</h3><p>L’environnement système Quantic, actuellement en Developer Preview.</p><span class="q-card-link">Voir la distribution →</span></a>
-      <a class="q-card vault" href="/downloads/#identity-vault"><span class="q-card-icon q-card-logo-wrap" aria-hidden="true"><img src="/assets/brand-2026/identity-vault-mark.svg?v=20260919.9" alt=""></span><span class="q-card-meta">identité locale</span><h3>Identity Vault</h3><p>Conserve la preuve d’identité et la clé privée sur votre appareil.</p><span class="q-card-link">Télécharger →</span></a>
-      <a class="q-card network" href="/downloads/#network" data-quantic-id-app="network"><span class="q-card-icon" data-icon="N" aria-hidden="true"></span><span class="q-card-meta">réseau</span><h3>Quantic Network</h3><p>Voir les relais et la continuité.</p><span class="q-card-link">Ouvrir →</span></a>
-    </div>
-  </section>
-</main>
-<footer class="q-shell q-footer"><span>QUANTIC CENTRE</span><span><a href="/">Accueil public</a> · <a href="/downloads/">Produits &amp; outils</a></span></footer>
-<script src="/quantic.js?v=2.0" defer></script>
-<script src="/quantic-id-runtime.js?v=20260920.1"></script><script src="/quantic-id-page.js"></script><script src="/site-nav.js?v=20261209.1" defer></script>
-</body></html>
+<body class="qh-body" data-status-endpoint="/api/quantic-portal/status">
+  <div class="qh-ambient" aria-hidden="true"></div>
+
+  <header class="qh-topbar">
+    <nav class="qh-shell qh-nav" aria-label="Navigation principale">
+      <a class="qh-brand" href="/" aria-label="Quantic Sillage — accueil">
+        <img class="qh-brand-logo" src="/assets/brand-2026/quantic-sillage-mark.svg?v=20260919.9" alt="Quantic Sillage">
+        <span class="qh-brand-copy">
+          <strong>Quantic Sillage</strong>
+          <span>Hub &amp; Quantic ID</span>
+        </span>
+      </a>
+      <div class="qh-links">
+        <a href="/vision/"><img src="/assets/brand-2026/vision-mark.svg?v=20260919.9" alt=""><span>Vision</span></a>
+        <a href="/mail/"><img src="/assets/brand-2026/mail-mark.svg?v=20260919.9" alt=""><span>Mail</span></a>
+        <a href="/pulse/"><img src="/assets/brand-2026/zoon-mark.svg?v=20260922.5" alt=""><span>SOCIAL</span></a>
+        <a href="/news/"><img src="/assets/brand-2026/news-mark.svg?v=20260919.9" alt=""><span>News</span></a>
+        <a href="/downloads/"><span>Téléchargements</span></a>
+        <a class="qh-nav-active" href="/quantic/" aria-current="page">Quantic ID</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="qh-shell">
+    <!-- Hero Keynote -->
+    <section class="qh-hero">
+      <div class="qh-eyebrow">
+        <span class="qh-eyebrow-dot" aria-hidden="true"></span>
+        <span>Quantic ID · Identity Vault · Confiance numérique européenne</span>
+      </div>
+      <h1>Internet, sans mot de passe.<br><span class="qh-grad">Votre identité, enfin à vous.</span></h1>
+      <p class="qh-hero-lead">
+        <strong>Quantic ID remplace les mots de passe par une preuve cryptographique locale.</strong> Identity Vault garde votre clé privée sur votre appareil ou votre clé USB — jamais dans un cloud. Une identité éphémère, active uniquement quand vous le décidez.
+      </p>
+      <div class="qh-hero-actions">
+        <a class="qh-btn qh-btn-primary" href="/downloads/#identity-vault">Télécharger Identity Vault ↓</a>
+        <button class="qh-btn qh-btn-secondary" type="button" data-quantic-id-retry>Relancer la détection</button>
+      </div>
+
+      <!-- État en temps réel (hooks conservés pour quantic-id-page.js) -->
+      <div class="qh-state-card" data-quantic-id-state="checking" data-state="checking">
+        <div class="qh-state-left">
+          <span class="qh-state-dot" aria-hidden="true"></span>
+          <div class="qh-state-copy">
+            <strong data-quantic-id-title>Recherche de Quantic ID…</strong>
+            <span data-quantic-id-detail>Vérification du logiciel Identity Vault sur ce PC.</span>
+          </div>
+        </div>
+        <span class="qh-state-pill">Bridge local · 47621</span>
+      </div>
+    </section>
+
+    <!-- Showcase Cinématique avec Prisme Optique 3D -->
+    <section class="qh-keynote" id="identity-vault" aria-label="Architecture Quantic ID et Identity Vault">
+      <div class="qh-keynote-bg" aria-hidden="true"></div>
+      <div class="qh-keynote-inner">
+        <div class="qh-keynote-top">
+          <div>
+            <div class="qh-keynote-kicker">
+              <img src="/assets/brand-2026/identity-vault-mark.svg?v=20260919.9" alt="Identity Vault">
+              <span>Hub Windows · Clé USB 2FA · Hardware HID</span>
+            </div>
+            <h2>La clé reste chez vous.<br>Jamais sur nos serveurs.</h2>
+            <p class="qh-keynote-desc">
+              Installez Identity Vault sur Windows ou emportez la version portable sur clé USB protégée par phrase secrète indépendante (et compatible Quantic Hardware Key USB HID). À chaque connexion, votre appareil signe une preuve à usage unique — rien d'autre ne circule.
+            </p>
+            <div class="qh-keynote-cta">
+              <a class="qh-btn qh-btn-light" href="/downloads/#identity-vault">Installer pour Windows ↓</a>
+              <a class="qh-btn qh-btn-cyan" href="https://swapp.tv/compte" target="_blank" rel="noopener noreferrer">Voir le pilote en ligne SWAPP ↗</a>
+            </div>
+          </div>
+
+          <!-- Simulateur interactif de preuve locale -->
+          <div class="qh-proto-card">
+            <div class="qh-proto-head">
+              <strong>Comment fonctionne une connexion Quantic ID</strong>
+              <span class="qh-proto-tag" id="protoState">Prêt</span>
+            </div>
+            <div class="qh-proto-steps">
+              <div class="qh-proto-step" data-pstep="1">
+                <span class="qh-step-num">01</span>
+                <div>
+                  <b>Le site envoie un défi unique</b>
+                  <small>challenge aléatoire · 0 mot de passe demandé</small>
+                </div>
+              </div>
+              <div class="qh-proto-step" data-pstep="2">
+                <span class="qh-step-num">02</span>
+                <div>
+                  <b>Identity Vault signe en local</b>
+                  <small>clé privée verrouillée sur PC / USB / Hardware HID</small>
+                </div>
+              </div>
+              <div class="qh-proto-step" data-pstep="3">
+                <span class="qh-step-num">03</span>
+                <div>
+                  <b>Session éphémère autorisée</b>
+                  <small>preuve vérifiée · révoquée dès le verrouillage</small>
+                </div>
+              </div>
+            </div>
+            <div class="qh-proto-foot">
+              <button type="button" class="qh-btn qh-btn-cyan" id="btnRunProto" style="padding:9px 16px;font-size:13px;">Simuler la connexion ▸</button>
+              <span class="qh-proto-note">Illustration interactive du protocole</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="qh-stats-strip">
+          <div class="qh-stat">
+            <div class="qh-stat-big">0</div>
+            <h3>Mot de passe à retenir</h3>
+            <p>Finies les bases de mots de passe piratées, les formulaires d'inscription à répétition et le phishing classique.</p>
+          </div>
+          <div class="qh-stat">
+            <div class="qh-stat-big">100 %</div>
+            <h3>Clé privée sur votre appareil</h3>
+            <p>Chiffrement Windows local, clé USB à deux facteurs ou composant matériel dédié : Sillage ne voit jamais votre secret.</p>
+          </div>
+          <div class="qh-stat">
+            <div class="qh-stat-big">2</div>
+            <h3>Déploiements déjà en ligne</h3>
+            <p>Actif sur ce portail officiel Quantic Sillage et déployé en intégration pilote sur notre plateforme partenaire swapp.tv/compte.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Le basculement : Avant / Après -->
+    <section class="qh-shift" aria-label="Comparaison Internet d'hier et Internet avec Quantic Sillage">
+      <div class="qh-section-head">
+        <div>
+          <p class="qh-kicker">UN NOUVEAU STANDARD</p>
+          <h2>Tourner la page des mots de passe.</h2>
+        </div>
+        <p class="qh-section-sub">Une identité numérique pensée dès l'origine pour rester sous le contrôle direct de la personne, pas d'un serveur central.</p>
+      </div>
+      <div class="qh-shift-grid">
+        <article class="qh-shift-card old">
+          <span class="qh-shift-badge">Internet d'hier</span>
+          <h3>Dispersé, traçable, fragile</h3>
+          <ul class="qh-shift-list">
+            <li><span class="qh-mark-x">✕</span> Des dizaines de mots de passe réutilisés et exposés lors de fuites de bases de données.</li>
+            <li><span class="qh-mark-x">✕</span> Vos identifiants et e-mails servent à recouper votre activité d'un site à l'autre.</li>
+            <li><span class="qh-mark-x">✕</span> Des comptes permanents impossibles à couper proprement en un geste.</li>
+            <li><span class="qh-mark-x">✕</span> Des messageries centralisées qui stockent vos échanges sur des data centers tiers.</li>
+          </ul>
+        </article>
+        <article class="qh-shift-card future">
+          <span class="qh-shift-badge">Internet · Quantic Sillage</span>
+          <h3>Direct, local, souverain</h3>
+          <ul class="qh-shift-list">
+            <li><span class="qh-mark-ok">✓</span> Connexion sans mot de passe par preuve cryptographique signée sur votre appareil.</li>
+            <li><span class="qh-mark-ok">✓</span> Profil éphémère par session, révoqué instantanément au verrouillage du coffre ou de l'écran.</li>
+            <li><span class="qh-mark-ok">✓</span> Autorisation explicite site par site depuis votre Hub Identity Vault.</li>
+            <li><span class="qh-mark-ok">✓</span> Quantic Mail de point à point entre utilisateurs Quantic Sillage, sans relais ni data center.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Applications du Hub -->
+    <section class="qh-section" data-quantic-id-apps>
+      <div class="qh-section-head">
+        <div>
+          <p class="qh-kicker">ÉCOSYSTÈME QUANTIC</p>
+          <h2>Entrez depuis votre identité.</h2>
+        </div>
+        <p class="qh-section-sub">
+          Identity Vault et Quantic Mail ouvrent la voie. Vision et Mail exigent une session Quantic ID active ; les services publics restent consultables librement.
+        </p>
+      </div>
+
+      <!-- Produits prioritaires -->
+      <div class="qh-featured-grid">
+        <a class="qh-card qh-featured" href="/downloads/#identity-vault">
+          <div>
+            <div class="qh-card-top">
+              <span class="qh-card-icon"><img src="/assets/brand-2026/identity-vault-mark.svg?v=20260919.9" alt=""></span>
+              <span class="qh-card-meta qh-meta-primary">Produit principal · Windows &amp; USB</span>
+            </div>
+            <div style="margin-top:18px;">
+              <h3>Quantic Identity Vault</h3>
+              <p>Le coffre local au cœur du Hub Quantic Sillage. Créez votre Quantic ID, gérez votre profil chiffré et autorisez vos sessions site par site.</p>
+            </div>
+            <div class="qh-card-note">Clé privée locale uniquement · Compatible PC Windows, clé USB 2 facteurs et Quantic Hardware Key.</div>
+          </div>
+          <div class="qh-card-foot">
+            <span>Télécharger Identity Vault</span>
+            <span>↓</span>
+          </div>
+        </a>
+
+        <a class="qh-card qh-featured is-locked" href="/mail/" data-quantic-id-app="mail" aria-disabled="true">
+          <div>
+            <div class="qh-card-top">
+              <span class="qh-card-icon"><img src="/assets/brand-2026/mail-mark.svg?v=20260919.9" alt=""></span>
+              <span class="qh-card-meta">Quantic ID requis</span>
+            </div>
+            <div style="margin-top:18px;">
+              <h3>Quantic Mail</h3>
+              <p>Messagerie protégée par votre identité locale Quantic ID, conçue pour des échanges directs sans intermédiaire.</p>
+            </div>
+            <div class="qh-card-note">De point à point, aucun relais ni stockage en data center — entre utilisateurs Quantic Sillage.</div>
+          </div>
+          <div class="qh-card-foot">
+            <span>Vérifier Quantic ID pour ouvrir</span>
+            <span>→</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Autres services & outils -->
+      <div class="qh-eco-grid">
+        <a class="qh-card is-locked" href="/vision/" data-quantic-id-app="vision" aria-disabled="true">
+          <div>
+            <div class="qh-card-top">
+              <span class="qh-card-icon"><img src="/assets/brand-2026/vision-mark.svg?v=20260919.9" alt=""></span>
+              <span class="qh-card-meta">Quantic ID requis</span>
+            </div>
+            <div style="margin-top:16px;">
+              <h3>Quantic Vision</h3>
+              <p>Espace privé d'observation, d'analyse et de vérification accessible sur session Quantic ID validée.</p>
+            </div>
+          </div>
+          <div class="qh-card-foot"><span>Ouvrir</span><span>→</span></div>
+        </a>
+
+        <a class="qh-card" href="/pulse/" data-quantic-id-app="pulse">
+          <div>
+            <div class="qh-card-top">
+              <span class="qh-card-icon"><img src="/assets/brand-2026/zoon-mark.svg?v=20260922.5" alt=""></span>
+              <span class="qh-card-meta">Social</span>
+            </div>
+            <div style="margin-top:16px;">
+              <h3>SOCIAL</h3>
+              <p>Fil public consultable librement ; authentification et publication protégées par Quantic ID.</p>
+            </div>
+          </div>
+          <div class="qh-card-foot"><span>Ouvrir</span><span>→</span></div>
+        </a>
+
+        <a class="qh-card" href="/news/" data-quantic-id-app="news">
+          <div>
+            <div class="qh-card-top">
+              <span class="qh-card-icon"><img src="/assets/brand-2026/news-mark.svg?v=20260919.9" alt=""></span>
+              <span class="qh-card-meta">Information</span>
+            </div>
+            <div style="margin-top:16px;">
+              <h3>Quantic News</h3>
+              <p>Suivre les signaux technologiques, les avancées et les publications de l'écosystème.</p>
+            </div>
+          </div>
+          <div class="qh-card-foot"><span>Ouvrir</span><span>→</span></div>
+        </a>
+
+        <a class="qh-card" href="/gekko/">
+          <div>
+            <div class="qh-card-top">
+              <span class="qh-card-icon"><img src="/assets/brand-2026/gekko-mark.svg?v=20261013.4" alt=""></span>
+              <span class="qh-card-meta">Navigateur</span>
+            </div>
+            <div style="margin-top:16px;">
+              <h3>GEKKO</h3>
+              <p>Navigateur expérimental GEKKO, version Windows Preview 2.4 disponible au téléchargement.</p>
+            </div>
+          </div>
+          <div class="qh-card-foot"><span>Télécharger</span><span>→</span></div>
+        </a>
+
+        <a class="qh-card" href="/downloads/#quantic-os">
+          <div>
+            <div class="qh-card-top">
+              <span class="qh-card-icon"><img src="/assets/brand-2026/os-mark.svg?v=20260919.9" alt=""></span>
+              <span class="qh-card-meta">Système</span>
+            </div>
+            <div style="margin-top:16px;">
+              <h3>Quantic OS</h3>
+              <p>Environnement système Quantic, actuellement proposé en version Developer Preview.</p>
+            </div>
+          </div>
+          <div class="qh-card-foot"><span>Voir la distribution</span><span>→</span></div>
+        </a>
+
+        <a class="qh-card" href="/downloads/#network" data-quantic-id-app="network">
+          <div>
+            <div class="qh-card-top">
+              <span class="qh-card-icon" aria-hidden="true">N</span>
+              <span class="qh-card-meta">Réseau</span>
+            </div>
+            <div style="margin-top:16px;">
+              <h3>Quantic Network</h3>
+              <p>Consulter l'état de disponibilité et la continuité des services publics Quantic.</p>
+            </div>
+          </div>
+          <div class="qh-card-foot"><span>Voir l'état</span><span>→</span></div>
+        </a>
+      </div>
+    </section>
+
+    <footer class="qh-footer">
+      <span><strong>QUANTIC SILLAGE</strong> · Infrastructure européenne de confiance numérique</span>
+      <div class="qh-footer-links">
+        <a href="/">Accueil</a>
+        <a href="/equipe/">Équipe</a>
+        <a href="/downloads/">Téléchargements</a>
+        <a href="/confidentialite/">Confidentialité</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      // Effet spotlight subtil sur les cartes produits
+      document.querySelectorAll(".qh-card").forEach(card => {
+        card.addEventListener("pointermove", e => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+          card.style.setProperty("--my", (e.clientY - r.top) + "px");
+        });
+      });
+
+      // Simulation visuelle interactive du protocole Quantic ID
+      const btn = document.getElementById("btnRunProto");
+      const tag = document.getElementById("protoState");
+      const steps = Array.from(document.querySelectorAll("[data-pstep]"));
+      if (btn && tag && steps.length) {
+        let running = false;
+        btn.addEventListener("click", async () => {
+          if (running) return;
+          running = true;
+          btn.disabled = true;
+          steps.forEach(s => s.classList.remove("is-active", "is-done"));
+          const labels = ["Challenge généré…", "Signature locale…", "Session active · 0 PII"];
+          for (let i = 0; i < steps.length; i++) {
+            tag.textContent = labels[i];
+            steps[i].classList.add("is-active");
+            await new Promise(r => setTimeout(r, 520));
+            steps[i].classList.remove("is-active");
+            steps[i].classList.add("is-done");
+          }
+          tag.textContent = "Preuve validée";
+          btn.textContent = "Rejouer la séquence ▸";
+          btn.disabled = false;
+          running = false;
+        });
+      }
+    })();
+  </script>
+  <script src="/quantic-id-runtime.js?v=20260920.1"></script>
+  <script src="/quantic-id-page.js"></script>
+</body>
+</html>

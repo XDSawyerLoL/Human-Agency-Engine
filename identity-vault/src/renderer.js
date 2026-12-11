@@ -1,4 +1,5 @@
 const $=(selector)=>document.querySelector(selector);
+const $$=(selector)=>Array.from(document.querySelectorAll(selector));
 const statusBox=$("#status");
 const createForm=$("#create-form");
 const createNote=$("#create-note");
@@ -12,6 +13,7 @@ const upgradeForm=$("#upgrade-form");
 const profilePassphrase=$("#profile-passphrase");
 const profilePassphraseWrap=$("#profile-passphrase-wrap");
 const profileForm=$("#profile-form");
+const profileLockedHint=$("#profile-locked-hint");
 const modeText=$("#mode");
 const locationText=$("#location");
 const lockButton=$("#lock");
@@ -26,10 +28,26 @@ const hardwareCard=$("#hardware-card");
 const hardwareState=$("#hardware-state");
 const hardwarePair=$("#hardware-pair");
 const hardwareCreate=$("#hardware-create");
+const previewBar=$("#preview-bar");
 let profilePhotoDataUrl="";
 let lastStatus=null;
 let pairedHardware=null;
 let hardwareProbeBusy=false;
+
+function switchView(name){
+  $$("[data-view]").forEach(sec=>{sec.hidden=sec.dataset.view!==name;});
+  $$(".nav-item[data-view-target]").forEach(btn=>{btn.classList.toggle("is-active",btn.dataset.viewTarget===name);});
+}
+function switchProfileTab(tab){
+  $$("[data-profile-tab]").forEach(btn=>{btn.classList.toggle("is-active",btn.dataset.profileTab===tab);});
+  $$("[data-profile-panel]").forEach(panel=>{panel.classList.toggle("is-active",panel.dataset.profilePanel===tab);});
+}
+document.addEventListener("click",event=>{
+  const viewBtn=event.target.closest("[data-view-target]");
+  if(viewBtn){switchView(viewBtn.dataset.viewTarget);return;}
+  const tabBtn=event.target.closest("[data-profile-tab]");
+  if(tabBtn){switchProfileTab(tabBtn.dataset.profileTab);}
+});
 
 function humanError(error){
   const code=String(error?.message||error||"");
@@ -125,6 +143,7 @@ function render(status){
   unlockCard.hidden=true;
   upgradeForm.hidden=true;
   profileForm.hidden=true;
+  if(profileLockedHint)profileLockedHint.hidden=false;
   lockButton.hidden=true;
   createPassphraseFields.hidden=status.vaultMode!=="portable";
   unlockPassphraseWrap.hidden=!status.usbTwoFactorEnabled;
@@ -157,6 +176,7 @@ function render(status){
     const hardware=status.hardwareMode?" · HARDWARE":"";
     statusBox.innerHTML="<strong>Quantic ID déverrouillé"+hardware+"</strong><span>"+escapeHtml(status.label||status.keyId)+"</span><small>"+escapeHtml(status.keyId||"")+"</small>";
     profileForm.hidden=false;
+    if(profileLockedHint)profileLockedHint.hidden=true;
     lockButton.hidden=false;
     setProfileForm(status.profile||{});
     return;
@@ -210,17 +230,20 @@ function render(status){
 }
 
 async function refresh(){
+  if(!window.IdentityVault)return;
   try{render(await window.IdentityVault.status())}
   catch(error){statusBox.innerHTML="<strong>Erreur</strong><span>"+escapeHtml(humanError(error))+"</span>"}
 }
 
 loadVaultButton.addEventListener("click",async()=>{
+  if(!window.IdentityVault)return;
   try{render(await window.IdentityVault.loadFile())}
   catch(error){alert(humanError(error))}
 });
 
 createForm.addEventListener("submit",async event=>{
   event.preventDefault();
+  if(!window.IdentityVault)return;
   const data=new FormData(createForm);
   try{
     const passphrase=String(data.get("usbPassphrase")||"");
@@ -233,6 +256,7 @@ createForm.addEventListener("submit",async event=>{
 });
 
 unlockButton.addEventListener("click",async()=>{
+  if(!window.IdentityVault)return;
   try{
     if(lastStatus?.hardwareMode){
       const unlocked=await window.QuanticHardware.unlock(lastStatus.hardwareDeviceId);
@@ -249,6 +273,7 @@ unlockButton.addEventListener("click",async()=>{
 
 upgradeForm.addEventListener("submit",async event=>{
   event.preventDefault();
+  if(!window.IdentityVault)return;
   const data=new FormData(upgradeForm);
   const phrase=String(data.get("usbPassphrase")||"");
   if(phrase!==String(data.get("usbPassphraseConfirm")||"")){alert("Les deux phrases secrètes ne correspondent pas.");return}
@@ -262,6 +287,7 @@ upgradeForm.addEventListener("submit",async event=>{
 
 profileForm.addEventListener("submit",async event=>{
   event.preventDefault();
+  if(!window.IdentityVault)return;
   try{
     let hardwareVaultKey="";
     if(lastStatus?.hardwareMode){
@@ -275,6 +301,7 @@ profileForm.addEventListener("submit",async event=>{
 });
 
 hardwarePair.addEventListener("click",async()=>{
+  if(!window.QuanticHardware)return;
   try{
     hardwareText("Recherche de la Quantic Hardware Key…","checking");
     pairedHardware=await window.QuanticHardware.pair();
@@ -289,6 +316,7 @@ hardwarePair.addEventListener("click",async()=>{
 });
 
 hardwareCreate.addEventListener("click",async()=>{
+  if(!window.IdentityVault||!window.QuanticHardware)return;
   try{
     if(!pairedHardware)pairedHardware=await window.QuanticHardware.pair();
     const warning="Une identité Hardware utilise une nouvelle clé cryptographique non exportable. Votre coffre actuel sera sauvegardé, mais le Quantic ID changera. Continuer ?";
@@ -326,36 +354,73 @@ photoInput.addEventListener("change",()=>{
 });
 
 photoRemove.addEventListener("click",()=>{photoInput.value="";setPhoto("");});
-lockButton.addEventListener("click",async()=>render(await window.IdentityVault.lock()));
-revealButton.addEventListener("click",()=>window.IdentityVault.revealLocation());
+lockButton.addEventListener("click",async()=>{if(window.IdentityVault)render(await window.IdentityVault.lock());});
+revealButton.addEventListener("click",()=>{if(window.IdentityVault)window.IdentityVault.revealLocation();});
 
-window.IdentityVault.onHardwareSignRequest(async request=>{
-  try{
-    const signature=await window.QuanticHardware.sign(request.payload,request.deviceId);
-    window.IdentityVault.respondHardwareSign({id:request.id,deviceId:request.deviceId,signature});
-  }catch(error){
-    window.IdentityVault.respondHardwareSign({id:request.id,deviceId:request.deviceId,error:String(error?.message||error)});
-  }
-});
+if(window.IdentityVault){
+  window.IdentityVault.onHardwareSignRequest(async request=>{
+    try{
+      const signature=await window.QuanticHardware.sign(request.payload,request.deviceId);
+      window.IdentityVault.respondHardwareSign({id:request.id,deviceId:request.deviceId,signature});
+    }catch(error){
+      window.IdentityVault.respondHardwareSign({id:request.id,deviceId:request.deviceId,error:String(error?.message||error)});
+    }
+  });
 
-window.addEventListener("quantic-hardware-disconnect",async()=>{
-  pairedHardware=null;
-  hardwareCreate.disabled=true;
-  try{render(await window.IdentityVault.hardwareDisconnected(lastStatus?.hardwareDeviceId||""))}catch{}
-  hardwareText("Clé Hardware retirée · identité verrouillée.","error");
-});
-
-async function hardwarePresenceCheck(){
-  if(hardwareProbeBusy||!lastStatus?.hardwareMode||!lastStatus?.identityAvailable)return;
-  hardwareProbeBusy=true;
-  try{
-    pairedHardware=await window.QuanticHardware.reconnect(lastStatus.hardwareDeviceId);
-  }catch{
+  window.addEventListener("quantic-hardware-disconnect",async()=>{
     pairedHardware=null;
-    try{render(await window.IdentityVault.hardwareDisconnected(lastStatus.hardwareDeviceId))}catch{}
-  }finally{hardwareProbeBusy=false}
-}
+    hardwareCreate.disabled=true;
+    try{render(await window.IdentityVault.hardwareDisconnected(lastStatus?.hardwareDeviceId||""))}catch{}
+    hardwareText("Clé Hardware retirée · identité verrouillée.","error");
+  });
 
-refresh();
-setInterval(refresh,1500);
-setInterval(hardwarePresenceCheck,4000);
+  async function hardwarePresenceCheck(){
+    if(hardwareProbeBusy||!lastStatus?.hardwareMode||!lastStatus?.identityAvailable)return;
+    hardwareProbeBusy=true;
+    try{
+      pairedHardware=await window.QuanticHardware.reconnect(lastStatus.hardwareDeviceId);
+    }catch{
+      pairedHardware=null;
+      try{render(await window.IdentityVault.hardwareDisconnected(lastStatus.hardwareDeviceId))}catch{}
+    }finally{hardwareProbeBusy=false}
+  }
+
+  refresh();
+  setInterval(refresh,1500);
+  setInterval(hardwarePresenceCheck,4000);
+}else if(previewBar){
+  // Mode aperçu navigateur uniquement (jamais actif dans l'exécutable Electron)
+  const PREVIEW_STATES={
+    ready:{
+      appVersion:"0.4.3",vaultMode:"pc",vaultExists:true,identityAvailable:true,
+      label:"Identité de démonstration",keyId:"qid_apercu_local_8f92a4c1e7b0",
+      vaultPath:"C:\\Users\\…\\AppData\\Roaming\\quantic-identity-vault\\identity-vault.json",
+      profile:{firstName:"Valentin",lastName:"HERN",organization:"Quantic Sillage",country:"France"}
+    },
+    locked:{
+      appVersion:"0.4.3",vaultMode:"pc",vaultExists:true,identityAvailable:false,
+      vaultPath:"C:\\Users\\…\\AppData\\Roaming\\quantic-identity-vault\\identity-vault.json"
+    },
+    portable:{
+      appVersion:"0.4.3",vaultMode:"portable",vaultExists:true,identityAvailable:true,
+      usbTwoFactorEnabled:true,usbPresenceAvailable:true,
+      label:"Coffre USB 2FA",keyId:"qid_usb_portable_4c10e9a2d5f3",
+      vaultPath:"E:\\QuanticIdentityVault\\identity-vault.json",
+      profile:{firstName:"Valentin",lastName:"HERN",organization:"Quantic Sillage",country:"France"}
+    },
+    empty:{
+      appVersion:"0.4.3",vaultMode:"pc",vaultExists:false,identityAvailable:false,
+      vaultPath:"C:\\Users\\…\\AppData\\Roaming\\quantic-identity-vault\\identity-vault.json"
+    }
+  };
+  previewBar.hidden=false;
+  const applyPreview=(k)=>{
+    $$("[data-preview-state]").forEach(b=>b.classList.toggle("active",b.dataset.previewState===k));
+    render(PREVIEW_STATES[k]||PREVIEW_STATES.ready);
+  };
+  previewBar.addEventListener("click",e=>{
+    const b=e.target.closest("[data-preview-state]");
+    if(b)applyPreview(b.dataset.previewState);
+  });
+  applyPreview("ready");
+}

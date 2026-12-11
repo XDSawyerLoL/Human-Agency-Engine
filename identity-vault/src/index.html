@@ -1,167 +1,353 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quantic Identity Vault</title>
-<link rel="stylesheet" href="./styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hub Quantic · Identity Vault</title>
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <main class="shell">
-    <header>
-      <div class="mark">Q</div>
-      <div><small>QUANTIC SILLAGE</small><h1>Identity Vault</h1></div>
-      <span id="app-version" class="app-version">v—</span>
-      <span class="bridge">127.0.0.1:47621</span>
-    </header>
-
-    <section class="hero">
-      <p class="kicker">QUANTIC ID</p>
-      <h2>Votre identité reste chez vous.</h2>
-      <p>Mode USB à deux facteurs : la clé USB et une phrase secrète distincte. Pour empêcher toute exportation de clé privée, utiliser une véritable Quantic Hardware Key.</p>
-    </section>
-
-    <section id="status" class="status" data-state="checking"><strong>Chargement…</strong></section>
-
-    <div class="vault-actions">
-      <button id="load-vault" type="button">Charger / changer de coffre</button>
-      <button id="reveal" type="button" class="secondary">Afficher le coffre</button>
-    </div>
-
-    <section id="hardware-card" class="card hardware-card" hidden>
-      <div class="hardware-head">
-        <div>
-          <p class="kicker">QUANTIC HARDWARE</p>
-          <h3>Clé privée non exportable</h3>
-          <p class="card-intro">Aucun fournisseur cryptographique Microsoft, aucun cloud. Identity Vault parle directement au périphérique via le protocole USB HID Quantic.</p>
+  <div class="app-layout">
+    <!-- Barre latérale ergonomique -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <img src="./assets/quantic-sillage-mark.svg" alt="Quantic Sillage">
+          <div class="sidebar-brand-copy">
+            <small>Quantic Sillage</small>
+            <h1>Hub Quantic</h1>
+          </div>
+          <span id="app-version" class="sidebar-version">v—</span>
         </div>
-        <span class="hardware-badge">USB HID</span>
-      </div>
-      <div id="hardware-state" class="hardware-state" data-state="idle">Option renforcée : identité non copiable avec une Quantic Hardware Key.</div>
-      <div class="hardware-actions">
-        <button id="hardware-pair" type="button" class="secondary">Associer une clé Hardware</button>
-        <button id="hardware-create" type="button" disabled>Créer l’identité Hardware</button>
-      </div>
-      <small class="hardware-note">La création Hardware génère une nouvelle identité cryptographique. Le coffre actuel est sauvegardé avant remplacement.</small>
-    </section>
 
-    <form id="create-form" class="card" hidden>
-      <h3>Créer mon Quantic ID</h3>
-      <p class="card-intro" id="create-note">Une copie des fichiers USB ne suffira plus à ouvrir le coffre : une phrase secrète indépendante est obligatoire.</p>
-      <div class="form-grid">
-        <label class="wide">Nom de l’identité<input name="label" maxlength="80" value="Mon identité Quantic" required></label>
-        <label>Prénom<input name="firstName" maxlength="100"></label>
-        <label>Nom<input name="lastName" maxlength="100"></label>
+        <nav class="nav-menu" aria-label="Navigation du Hub">
+          <button type="button" class="nav-item is-active" data-view-target="vault">
+            <span class="nav-icon" aria-hidden="true">◈</span>
+            <span>Mon Coffre</span>
+          </button>
+          <button type="button" class="nav-item" data-view-target="profile">
+            <span class="nav-icon" aria-hidden="true">◎</span>
+            <span>Profil chiffré</span>
+          </button>
+          <button type="button" class="nav-item" data-view-target="security">
+            <span class="nav-icon" aria-hidden="true">⛨</span>
+            <span>USB &amp; Hardware</span>
+          </button>
+          <button type="button" class="nav-item" data-view-target="apps">
+            <span class="nav-icon" aria-hidden="true">⊞</span>
+            <span>Applications</span>
+          </button>
+        </nav>
       </div>
-      <div id="create-passphrase-fields" class="form-grid">
-        <label class="wide">Phrase secrète USB (16 caractères minimum, idéalement 5 mots aléatoires)
-          <input name="usbPassphrase" type="password" minlength="16" maxlength="256" autocomplete="new-password">
-        </label>
-        <label class="wide">Confirmer la phrase secrète
-          <input name="usbPassphraseConfirm" type="password" minlength="16" maxlength="256" autocomplete="new-password">
-        </label>
-        <small class="wide">Ne stockez jamais cette phrase sur la clé USB. Sans elle, le coffre sera irrécupérable ; conservez une sauvegarde dans un lieu distinct.</small>
-      </div>
-      <button type="submit">Créer l’identité USB protégée</button>
-    </form>
 
-    <section id="unlock-card" class="card" hidden>
-      <h3>Identity Vault verrouillé</h3>
-      <p id="unlock-intro" class="card-intro">La clé USB est détectée. Aucun code n’est nécessaire.</p>
-      <label id="unlock-passphrase-wrap" hidden>Phrase secrète USB
-        <input id="unlock-passphrase" type="password" minlength="16" maxlength="256" autocomplete="off">
-      </label>
-      <button id="unlock" type="button">Déverrouiller</button>
-    </section>
-
-    <form id="upgrade-form" class="card" hidden>
-      <h3>Sécuriser l'ancien coffre USB</h3>
-      <p class="card-intro">Cet ancien coffre s'ouvrait avec les fichiers copiables de la clé. Ajoutez une phrase secrète indépendante sans changer votre Quantic ID ni votre compte SWAPP. Les éventuelles anciennes copies restent utilisables jusqu’à révocation/rotation de l’identité.</p>
-      <div class="form-grid">
-        <label class="wide">Nouvelle phrase secrète (16 caractères minimum)
-          <input name="usbPassphrase" type="password" minlength="16" maxlength="256" autocomplete="new-password" required>
-        </label>
-        <label class="wide">Confirmer la phrase secrète
-          <input name="usbPassphraseConfirm" type="password" minlength="16" maxlength="256" autocomplete="new-password" required>
-        </label>
-      </div>
-      <button type="submit">Sécuriser mon coffre sans changer d’identité</button>
-    </form>
-
-    <form id="profile-form" class="card profile-card" hidden>
-      <div class="profile-heading">
-        <div>
-          <p class="kicker">PROFIL CHIFFRÉ</p>
-          <h3>Mon identité personnelle</h3>
-          <p>Ces informations restent dans le coffre et ne sont pas transmises automatiquement aux services Quantic.</p>
+      <div class="sidebar-foot">
+        <button id="lock" type="button" class="danger-soft" hidden>Verrouiller le coffre</button>
+        <div class="bridge-pill" title="Passerelle locale Quantic ID">
+          <span class="bridge-dot" aria-hidden="true"></span>
+          <span>127.0.0.1:47621</span>
         </div>
-        <div class="avatar-wrap">
-          <img id="photo-preview" alt="Photo d’identité" hidden>
-          <div id="photo-placeholder">PHOTO</div>
+      </div>
+    </aside>
+
+    <!-- Espace de travail principal -->
+    <main class="workspace">
+      <!-- Barre visible uniquement en mode aperçu navigateur (cachée dans Electron) -->
+      <div id="preview-bar" class="preview-bar" hidden>
+        <div><strong>Aperçu UX Hub Windows</strong> — Simulez les états de l'application locale :</div>
+        <div class="preview-controls">
+          <button type="button" data-preview-state="ready" class="active">Déverrouillé</button>
+          <button type="button" data-preview-state="locked">Verrouillé</button>
+          <button type="button" data-preview-state="portable">Mode USB + Hardware</button>
+          <button type="button" data-preview-state="empty">1ère ouverture</button>
         </div>
       </div>
 
-      <div class="photo-actions">
-        <label class="file-button">Choisir une photo<input id="photo-input" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
-        <button id="photo-remove" type="button" class="secondary small">Retirer</button>
-      </div>
+      <!-- VUE 1 : MON COFFRE -->
+      <section class="view-section" data-view="vault">
+        <div class="view-head">
+          <div>
+            <p class="kicker">QUANTIC ID · IDENTITY VAULT</p>
+            <h2>Votre identité reste chez vous.</h2>
+            <p class="view-sub">Connexion sans mot de passe et sessions éphémères autorisées localement. Aucune clé privée n'est envoyée à Sillage.</p>
+          </div>
+          <div class="vault-actions">
+            <button id="load-vault" type="button" class="secondary">Charger un coffre</button>
+            <button id="reveal" type="button" class="secondary">Afficher le dossier</button>
+          </div>
+        </div>
 
-      <h4>État civil</h4>
-      <div class="form-grid">
-        <label>Prénom<input name="firstName" maxlength="100"></label>
-        <label>Autres prénoms<input name="middleNames" maxlength="160"></label>
-        <label>Nom<input name="lastName" maxlength="100"></label>
-        <label>Nom d’usage<input name="preferredName" maxlength="100"></label>
-        <label>Date de naissance<input name="birthDate" type="date"></label>
-        <label>Lieu de naissance<input name="birthPlace" maxlength="160"></label>
-        <label>Nationalité<input name="nationality" maxlength="120"></label>
-        <label>Genre / civilité<input name="gender" maxlength="80"></label>
-      </div>
+        <section id="status" class="status-banner" data-state="checking">
+          <strong>Chargement…</strong>
+        </section>
 
-      <h4>Coordonnées</h4>
-      <div class="form-grid">
-        <label>Email<input name="email" type="email" maxlength="200"></label>
-        <label>Téléphone<input name="phone" maxlength="80"></label>
-        <label class="wide">Adresse<input name="addressLine1" maxlength="200"></label>
-        <label class="wide">Complément d’adresse<input name="addressLine2" maxlength="200"></label>
-        <label>Code postal<input name="postalCode" maxlength="32"></label>
-        <label>Ville<input name="city" maxlength="120"></label>
-        <label>Région<input name="region" maxlength="120"></label>
-        <label>Pays<input name="country" maxlength="120"></label>
-      </div>
+        <!-- Déverrouillage -->
+        <section id="unlock-card" class="card" hidden>
+          <div>
+            <p class="kicker">ACCÈS LOCAL</p>
+            <h3>Déverrouiller Identity Vault</h3>
+            <p id="unlock-intro" class="card-intro">Déverrouillage local.</p>
+          </div>
+          <label id="unlock-passphrase-wrap" class="wide" hidden>Phrase secrète USB
+            <input id="unlock-passphrase" type="password" minlength="16" maxlength="256" autocomplete="off" placeholder="Entrez votre phrase secrète indépendante">
+          </label>
+          <div>
+            <button id="unlock" type="button">Déverrouiller maintenant</button>
+          </div>
+        </section>
 
-      <h4>Activité</h4>
-      <div class="form-grid">
-        <label>Profession<input name="occupation" maxlength="160"></label>
-        <label>Organisation<input name="organization" maxlength="180"></label>
-        <label class="wide">Site web<input name="website" type="url" maxlength="300"></label>
-      </div>
+        <!-- Création d'identité -->
+        <form id="create-form" class="card" hidden>
+          <div>
+            <p class="kicker">NOUVELLE IDENTITÉ</p>
+            <h3>Créer mon Quantic ID</h3>
+            <p class="card-intro" id="create-note">Une copie des fichiers USB ne suffira plus à ouvrir le coffre : une phrase secrète indépendante est obligatoire.</p>
+          </div>
+          <div class="form-grid">
+            <label class="wide">Nom de l’identité<input name="label" maxlength="80" value="Mon identité Quantic" required></label>
+            <label>Prénom<input name="firstName" maxlength="100"></label>
+            <label>Nom<input name="lastName" maxlength="100"></label>
+          </div>
+          <div id="create-passphrase-fields" class="form-grid">
+            <label class="wide">Phrase secrète USB (16 caractères minimum, idéalement 5 mots aléatoires)
+              <input name="usbPassphrase" type="password" minlength="16" maxlength="256" autocomplete="new-password">
+            </label>
+            <label class="wide">Confirmer la phrase secrète
+              <input name="usbPassphraseConfirm" type="password" minlength="16" maxlength="256" autocomplete="new-password">
+            </label>
+            <small class="wide">Ne stockez jamais cette phrase sur la clé USB. Sans elle, le coffre sera irrécupérable ; conservez une sauvegarde dans un lieu distinct.</small>
+          </div>
+          <div>
+            <button type="submit">Créer l’identité locale protégée</button>
+          </div>
+        </form>
 
-      <h4>Sécurité personnelle</h4>
-      <div class="form-grid">
-        <label>Contact d’urgence<input name="emergencyContactName" maxlength="160"></label>
-        <label>Téléphone d’urgence<input name="emergencyContactPhone" maxlength="80"></label>
-        <label class="wide">Informations complémentaires<textarea name="notes" maxlength="2000" rows="4"></textarea></label>
-      </div>
+        <!-- Migration ancien coffre USB -->
+        <form id="upgrade-form" class="card" hidden>
+          <div>
+            <p class="kicker">MISE À NIVEAU SÉCURITÉ</p>
+            <h3>Sécuriser l'ancien coffre USB</h3>
+            <p class="card-intro">Cet ancien coffre s'ouvrait avec les fichiers copiables de la clé. Ajoutez une phrase secrète indépendante sans changer votre Quantic ID ni votre compte SWAPP. Les éventuelles anciennes copies restent utilisables jusqu’à révocation/rotation de l’identité.</p>
+          </div>
+          <div class="form-grid">
+            <label class="wide">Nouvelle phrase secrète (16 caractères minimum)
+              <input name="usbPassphrase" type="password" minlength="16" maxlength="256" autocomplete="new-password" required>
+            </label>
+            <label class="wide">Confirmer la phrase secrète
+              <input name="usbPassphraseConfirm" type="password" minlength="16" maxlength="256" autocomplete="new-password" required>
+            </label>
+          </div>
+          <div>
+            <button type="submit">Sécuriser mon coffre sans changer d’identité</button>
+          </div>
+        </form>
 
-      <label id="profile-passphrase-wrap" class="wide" hidden>Phrase secrète USB pour enregistrer
-        <input id="profile-passphrase" type="password" minlength="16" maxlength="256" autocomplete="off">
-      </label>
-      <button type="submit">Enregistrer dans le coffre</button>
-    </form>
+        <!-- Métadonnées mode & chemin -->
+        <section class="meta-grid">
+          <div class="meta-tile">
+            <small>Mode de protection</small>
+            <strong id="mode">—</strong>
+          </div>
+          <div class="meta-tile">
+            <small>Emplacement du coffre</small>
+            <span id="location">—</span>
+          </div>
+        </section>
+      </section>
 
-    <section class="meta">
-      <div><small>MODE</small><strong id="mode">—</strong></div>
-      <div><small>COFFRE</small><span id="location">—</span></div>
-    </section>
+      <!-- VUE 2 : PROFIL CHIFFRÉ -->
+      <section class="view-section" data-view="profile" hidden>
+        <div class="view-head">
+          <div>
+            <p class="kicker">PROFIL LOCAL CHIFFRÉ</p>
+            <h2>Mon identité personnelle</h2>
+            <p class="view-sub">Ces informations restent chiffrées dans votre coffre et ne sont jamais transmises automatiquement aux services.</p>
+          </div>
+        </div>
 
-    <div class="actions">
-      <button id="lock" class="secondary" hidden>Verrouiller</button>
-    </div>
+        <section id="profile-locked-hint" class="card empty-state">
+          <h3>Coffre verrouillé ou non créé</h3>
+          <p class="card-intro">Déverrouillez ou créez votre Quantic ID depuis « Mon Coffre » pour consulter et modifier votre profil chiffré.</p>
+          <button type="button" data-view-target="vault">Aller à Mon Coffre</button>
+        </section>
 
-    <footer>Quantic Identity Vault · cryptographie locale · aucune clé privée envoyée à Sillage</footer>
-  </main>
-<script src="./hardware-key.js"></script>
-<script src="./renderer.js"></script>
+        <form id="profile-form" class="card profile-card" hidden>
+          <div class="profile-heading">
+            <div class="avatar-cluster">
+              <div class="avatar-wrap">
+                <img id="photo-preview" alt="Photo d’identité" hidden>
+                <div id="photo-placeholder">PHOTO</div>
+              </div>
+              <div class="photo-actions">
+                <label class="file-button secondary small">Choisir une photo<input id="photo-input" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+                <button id="photo-remove" type="button" class="secondary small">Retirer</button>
+              </div>
+            </div>
+
+            <div class="subtabs" role="tablist" aria-label="Sections du profil">
+              <button type="button" class="subtab is-active" data-profile-tab="civil">État civil</button>
+              <button type="button" class="subtab" data-profile-tab="contact">Coordonnées</button>
+              <button type="button" class="subtab" data-profile-tab="work">Activité</button>
+              <button type="button" class="subtab" data-profile-tab="emergency">Sécurité &amp; notes</button>
+            </div>
+          </div>
+
+          <div class="profile-panel is-active" data-profile-panel="civil">
+            <div class="form-grid">
+              <label>Prénom<input name="firstName" maxlength="100"></label>
+              <label>Autres prénoms<input name="middleNames" maxlength="160"></label>
+              <label>Nom<input name="lastName" maxlength="100"></label>
+              <label>Nom d’usage<input name="preferredName" maxlength="100"></label>
+              <label>Date de naissance<input name="birthDate" type="date"></label>
+              <label>Lieu de naissance<input name="birthPlace" maxlength="160"></label>
+              <label>Nationalité<input name="nationality" maxlength="120"></label>
+              <label>Genre / civilité<input name="gender" maxlength="80"></label>
+            </div>
+          </div>
+
+          <div class="profile-panel" data-profile-panel="contact">
+            <div class="form-grid">
+              <label>Email<input name="email" type="email" maxlength="200"></label>
+              <label>Téléphone<input name="phone" maxlength="80"></label>
+              <label class="wide">Adresse<input name="addressLine1" maxlength="200"></label>
+              <label class="wide">Complément d’adresse<input name="addressLine2" maxlength="200"></label>
+              <label>Code postal<input name="postalCode" maxlength="32"></label>
+              <label>Ville<input name="city" maxlength="120"></label>
+              <label>Région<input name="region" maxlength="120"></label>
+              <label>Pays<input name="country" maxlength="120"></label>
+            </div>
+          </div>
+
+          <div class="profile-panel" data-profile-panel="work">
+            <div class="form-grid">
+              <label>Profession<input name="occupation" maxlength="160"></label>
+              <label>Organisation<input name="organization" maxlength="180"></label>
+              <label class="wide">Site web<input name="website" type="url" maxlength="300"></label>
+            </div>
+          </div>
+
+          <div class="profile-panel" data-profile-panel="emergency">
+            <div class="form-grid">
+              <label>Contact d’urgence<input name="emergencyContactName" maxlength="160"></label>
+              <label>Téléphone d’urgence<input name="emergencyContactPhone" maxlength="80"></label>
+              <label class="wide">Informations complémentaires<textarea name="notes" maxlength="2000" rows="4"></textarea></label>
+            </div>
+          </div>
+
+          <div class="profile-footer">
+            <label id="profile-passphrase-wrap" class="wide" style="flex:1;min-width:240px;" hidden>Phrase secrète USB pour enregistrer
+              <input id="profile-passphrase" type="password" minlength="16" maxlength="256" autocomplete="off">
+            </label>
+            <button type="submit">Enregistrer dans le coffre</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- VUE 3 : SÉCURITÉ, USB & HARDWARE -->
+      <section class="view-section" data-view="security" hidden>
+        <div class="view-head">
+          <div>
+            <p class="kicker">ARCHITECTURE LOCALE</p>
+            <h2>USB &amp; Quantic Hardware Key</h2>
+            <p class="view-sub">Mode PC Windows chiffré, version portable sur clé USB à deux facteurs ou composant matériel USB HID.</p>
+          </div>
+        </div>
+
+        <section id="hardware-card" class="card hardware-card" hidden>
+          <div class="hardware-head">
+            <div>
+              <p class="kicker" style="color:#21d7ff;">QUANTIC HARDWARE</p>
+              <h3>Clé privée non exportable</h3>
+              <p class="card-intro">Aucun fournisseur cryptographique Microsoft, aucun cloud. Identity Vault parle directement au périphérique via le protocole USB HID Quantic.</p>
+            </div>
+            <span class="hardware-badge">USB HID</span>
+          </div>
+          <div id="hardware-state" class="hardware-state" data-state="idle">Option renforcée : identité non copiable avec une Quantic Hardware Key.</div>
+          <div class="hardware-actions">
+            <button id="hardware-pair" type="button" class="secondary">Associer une clé Hardware</button>
+            <button id="hardware-create" type="button" disabled>Créer l’identité Hardware</button>
+          </div>
+          <small class="hardware-note">La création Hardware génère une nouvelle identité cryptographique. Le coffre actuel est sauvegardé avant remplacement.</small>
+        </section>
+
+        <section class="guarantees-grid">
+          <div class="guarantee-tile">
+            <strong>Chiffrement local</strong>
+            <p>En mode PC, le coffre repose sur le chiffrement système Windows. En mode portable USB, une phrase secrète distincte protège la clé.</p>
+          </div>
+          <div class="guarantee-tile">
+            <strong>Autorisation par site</strong>
+            <p>Chaque site Web doit être autorisé explicitement. Le verrouillage du coffre ou de l'écran Windows révoque immédiatement les sessions.</p>
+          </div>
+          <div class="guarantee-tile">
+            <strong>Zéro clé sur serveur</strong>
+            <p>Seule une preuve signée est envoyée lors d'une connexion. Votre clé privée ne quitte jamais votre appareil.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- VUE 4 : APPLICATIONS DU HUB -->
+      <section class="view-section" data-view="apps" hidden>
+        <div class="view-head">
+          <div>
+            <p class="kicker">HUB QUANTIC SILLAGE</p>
+            <h2>Applications connectées</h2>
+            <p class="view-sub">Ouvrez vos services protégés dès que votre Quantic ID est déverrouillé.</p>
+          </div>
+        </div>
+
+        <section class="hub-apps-grid">
+          <article class="hub-app-card">
+            <div>
+              <div class="hub-app-head">
+                <img src="./assets/quantic-sillage-mark.svg" alt="">
+                <div><h3>Portail Quantic ID</h3><small>quanticsillage.com/quantic/</small></div>
+              </div>
+              <p style="margin-top:12px;">Point d'entrée Web officiel de l'écosystème Quantic Sillage avec détection locale d'Identity Vault.</p>
+            </div>
+            <a class="link-btn" href="https://quanticsillage.com/quantic/" target="_blank" rel="noopener noreferrer">Ouvrir le portail ↗</a>
+          </article>
+
+          <article class="hub-app-card">
+            <div>
+              <div class="hub-app-head">
+                <img src="./assets/mail-mark.svg" alt="">
+                <div><h3>Quantic Mail</h3><small>Messagerie directe</small></div>
+              </div>
+              <p style="margin-top:12px;">Messagerie chiffrée liée à votre Quantic ID local.</p>
+              <div class="hub-app-note" style="margin-top:10px;">De point à point, aucun relais ni stockage en data center — entre utilisateurs Quantic Sillage.</div>
+            </div>
+            <a class="link-btn secondary" href="https://quanticsillage.com/mail/" target="_blank" rel="noopener noreferrer">Ouvrir Quantic Mail ↗</a>
+          </article>
+
+          <article class="hub-app-card">
+            <div>
+              <div class="hub-app-head">
+                <img src="./assets/vision-mark.svg" alt="">
+                <div><h3>Quantic Vision</h3><small>Espace privé</small></div>
+              </div>
+              <p style="margin-top:12px;">Observation, analyse et vérification accessibles uniquement avec une session Quantic ID active.</p>
+            </div>
+            <a class="link-btn secondary" href="https://quanticsillage.com/vision/" target="_blank" rel="noopener noreferrer">Ouvrir Quantic Vision ↗</a>
+          </article>
+
+          <article class="hub-app-card">
+            <div>
+              <div class="hub-app-head">
+                <img src="./assets/identity-vault-mark.svg" alt="">
+                <div><h3>SWAPP (pilote)</h3><small>swapp.tv/compte</small></div>
+              </div>
+              <p style="margin-top:12px;">Première intégration pilote en ligne : connexion sans mot de passe avec Identity Vault et codes de récupération.</p>
+            </div>
+            <a class="link-btn secondary" href="https://swapp.tv/compte" target="_blank" rel="noopener noreferrer">Ouvrir swapp.tv/compte ↗</a>
+          </article>
+        </section>
+      </section>
+
+      <footer class="app-footer">Hub Quantic Sillage · Identity Vault · cryptographie locale · aucune clé privée envoyée à Sillage</footer>
+    </main>
+  </div>
+
+  <script src="./hardware-key.js"></script>
+  <script src="./renderer.js"></script>
 </body>
 </html>
