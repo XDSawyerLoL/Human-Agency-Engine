@@ -1,0 +1,157 @@
+/* Quantic Sillage — habillage cyberpunk commun à tout le site (11/12/2026).
+   Chargé EN DERNIER sur chaque page : il reprend la direction de l'accueil (home-2026.css).
+   Logo officiel inchangé. */
+:root {
+  --cy-void: #03050c;
+  --cy-obsidian: #070c20;
+  --cy-panel: rgba(10, 17, 38, .82);
+  --cy-ink: #eef4ff;
+  --cy-ink-2: #98aed4;
+  --cy-ink-3: #6278a1;
+  --cy-neon: #21d7ff;
+  --cy-neon-soft: rgba(33, 215, 255, .14);
+  --cy-signal: #ff2a3d;
+  --cy-border: rgba(33, 215, 255, .2);
+  --cy-cut: 14px;
+  --cy-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+html { background: var(--cy-void) !important; }
+html body, html body.sm-page, html body[class] {
+  background:
+    radial-gradient(70% 50% at 80% 0%, rgba(33, 215, 255, .08), transparent 70%),
+    radial-gradient(50% 40% at 0% 30%, rgba(255, 42, 61, .05), transparent 70%),
+    var(--cy-void) !important;
+  color: var(--cy-ink) !important;
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 9990; pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(33, 215, 255, .03) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 90% at 50% 40%, transparent 62%, rgba(0, 0, 0, .5) 100%);
+}
+::selection { background: var(--cy-signal); color: #fff; }
+h1, h2 { color: #fff !important; text-shadow: -2px 0 rgba(255, 42, 61, .5), 2px 0 rgba(33, 215, 255, .5); }
+h3, h4 { color: var(--cy-ink) !important; }
+p, li, td, dd { color: var(--cy-ink-2); }
+strong, b { color: var(--cy-ink); }
+a { color: var(--cy-neon); }
+
+/* ---------- Navigation commune (site-nav.css) ---------- */
+.qs-site-header {
+  background: rgba(3, 5, 12, .82) !important;
+  border-bottom: 1px solid var(--cy-border) !important;
+  backdrop-filter: blur(18px);
+  box-shadow: none !important;
+}
+.qs-site-brand, .qs-site-brand span, .qs-site-brand strong { color: #fff !important; }
+.qs-site-desktop > a, .qs-site-products summary, .qs-site-mobile-panel > a,
+.qs-site-mobile-panel > details > summary, .qs-site-mobile-products > a {
+  color: var(--cy-ink-2) !important; font-family: var(--cy-mono); font-size: 12px !important;
+  letter-spacing: .1em; text-transform: uppercase;
+}
+.qs-site-desktop > a:hover, .qs-site-products summary:hover, .qs-site-desktop > a[aria-current] { color: var(--cy-neon) !important; background: transparent !important; }
+.qs-site-products-panel, .qs-site-mobile-panel:not([hidden]) {
+  background: rgba(3, 5, 12, .97) !important; border: 1px solid var(--cy-border) !important;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .7) !important;
+}
+.qs-nav-family h3, .qs-site-products-header strong { color: var(--cy-signal) !important; font-family: var(--cy-mono); letter-spacing: .16em; text-transform: uppercase; font-size: 11px !important; text-shadow: none; }
+.qs-nav-family a, .qs-site-products-header a, .qs-site-products-foot a { color: var(--cy-ink) !important; }
+.qs-nav-family a:hover { color: var(--cy-neon) !important; background: var(--cy-neon-soft) !important; }
+.qs-site-id, .qs-site-contact, .qs-site-mobile-contact {
+  border-radius: 0 !important; background: transparent !important;
+  color: var(--cy-neon) !important; border: 1px solid var(--cy-neon) !important;
+  font-family: var(--cy-mono); text-transform: uppercase; letter-spacing: .08em; font-size: 12px !important;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  box-shadow: inset 0 0 14px var(--cy-neon-soft) !important;
+}
+.qs-site-id:hover, .qs-site-contact:hover { background: var(--cy-neon) !important; color: #02040a !important; }
+.qs-site-menu-toggle span { background: var(--cy-neon) !important; }
+
+/* ---------- Pages vitrine (site-marketing.css + site-art-direction.css) ---------- */
+body.sm-page .sm-hero, body.sm-page .sm-section, body.sm-page .sm-section-white, body.sm-page .sm-section-muted, body.sm-page .sm-cta {
+  background: transparent !important; color: var(--cy-ink) !important;
+}
+body.sm-page .sm-section-muted { background: linear-gradient(180deg, rgba(7, 12, 32, .6), transparent) !important; border-top: 1px solid var(--cy-border); border-bottom: 1px solid var(--cy-border); }
+body.sm-page .sm-hero:after { opacity: .25 !important; }
+body.sm-page .sm-kicker, body.sm-page .sm-hero .sm-kicker {
+  color: var(--cy-signal) !important; background: transparent !important; border: 0 !important;
+  font-family: var(--cy-mono); letter-spacing: .2em; text-transform: uppercase;
+}
+body.sm-page .sm-kicker:before { background: var(--cy-signal) !important; box-shadow: 0 0 10px var(--cy-signal); }
+body.sm-page .sm-hero h1 { color: #fff !important; text-transform: uppercase; letter-spacing: -.02em; }
+body.sm-page .sm-hero h1 em {
+  font-style: normal; background: linear-gradient(90deg, #21d7ff, #9ff0ff 50%, #ff2a3d) !important;
+  -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important;
+}
+body.sm-page .sm-lead, body.sm-page .sm-hero .sm-lead, body.sm-page .sm-section-head p, body.sm-page .sm-card p, body.sm-page .sm-step p, body.sm-page .sm-cta p { color: var(--cy-ink-2) !important; }
+body.sm-page .sm-section h2, body.sm-page .sm-section-head h2, body.sm-page .sm-cta h2 { color: #fff !important; }
+
+/* Cartes et blocs : obsidienne, arêtes coupées, bord néon */
+body.sm-page .sm-card, body.sm-page .sm-step, body.sm-page .sm-visual, body.sm-page .sm-family, body.sm-page .sm-table, body.sm-page .sm-cta,
+.qs-team .qs-agent, .qs-team .qs-founder, .qs-team .qs-principle {
+  background: linear-gradient(135deg, rgba(33, 215, 255, .06), rgba(7, 12, 32, .92) 45%) !important;
+  border: 1px solid var(--cy-border) !important; border-radius: 0 !important;
+  box-shadow: none !important;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  color: var(--cy-ink) !important;
+}
+body.sm-page .sm-card:hover, .qs-team .qs-agent:hover {
+  border-color: var(--cy-neon) !important;
+  box-shadow: inset 0 0 0 1px var(--cy-neon), 0 0 40px rgba(33, 215, 255, .18) !important;
+}
+body.sm-page .sm-card h3, body.sm-page .sm-step h3, body.sm-page .sm-visual-head b, body.sm-page .sm-visual-row strong, body.sm-page .sm-product-line strong { color: #fff !important; }
+body.sm-page .sm-card a.sm-card-link { color: var(--cy-neon) !important; }
+body.sm-page .sm-card-icon, body.sm-page .sm-step-n, body.sm-page b.sm-index {
+  background: var(--cy-neon-soft) !important; color: var(--cy-neon) !important; border-radius: 0 !important; border: 1px solid var(--cy-border);
+}
+body.sm-page .sm-visual-head, body.sm-page .sm-visual-row { background: rgba(3, 5, 12, .6) !important; border-color: var(--cy-border) !important; color: var(--cy-ink-2) !important; }
+body.sm-page .sm-visual-row small, body.sm-page .sm-product-line small, body.sm-page .sm-proofline { color: var(--cy-ink-3) !important; }
+body.sm-page .sm-proofline span:before { background: var(--cy-neon) !important; }
+body.sm-page .sm-table th { background: rgba(33, 215, 255, .08) !important; color: var(--cy-neon) !important; font-family: var(--cy-mono); }
+body.sm-page .sm-table td { border-color: var(--cy-border) !important; color: var(--cy-ink-2) !important; }
+
+/* ---------- Boutons : coins coupés, néon ---------- */
+.sm-btn, .qs-vm__btn, .btn, .qs-btn {
+  border-radius: 0 !important;
+  clip-path: polygon(var(--cy-cut) 0, 100% 0, 100% calc(100% - var(--cy-cut)), calc(100% - var(--cy-cut)) 100%, 0 100%, 0 var(--cy-cut));
+  font-family: var(--cy-mono) !important; text-transform: uppercase; letter-spacing: .08em; font-size: 12.5px !important;
+}
+body.sm-page .sm-btn, body.sm-page .sm-hero .sm-btn-light, .qs-vm__btn--ghost {
+  background: rgba(3, 5, 12, .8) !important; color: var(--cy-neon) !important;
+  border: 1px solid var(--cy-neon) !important; box-shadow: inset 0 0 18px var(--cy-neon-soft) !important;
+}
+body.sm-page .sm-btn-primary, .qs-vm__btn {
+  background: linear-gradient(90deg, rgba(33, 215, 255, .95), rgba(33, 215, 255, .75)) !important;
+  color: #02040a !important; border-color: transparent !important; box-shadow: none !important;
+}
+body.sm-page .sm-btn:hover, body.sm-page .sm-btn-primary:hover, .qs-vm__btn:hover {
+  background: #eafcff !important; color: #02040a !important;
+  filter: drop-shadow(0 0 14px var(--cy-neon));
+}
+
+/* ---------- Page Équipe (site-team.css) ---------- */
+.qs-team { background: transparent !important; color: var(--cy-ink) !important; }
+.qs-team .qs-team__kicker, .qs-team .qs-pole__head h2::before { color: var(--cy-signal) !important; font-family: var(--cy-mono); letter-spacing: .2em; }
+.qs-team .qs-team__title, .qs-team .qs-founder h2, .qs-team .qs-founder h3, .qs-team .qs-agent h3, .qs-team .qs-pole__head h2, .qs-team .qs-principle h3 { color: #fff !important; }
+.qs-team .qs-team__lead, .qs-team .qs-agent__role, .qs-team .qs-agent__motto, .qs-team .qs-agent__mission, .qs-team .qs-pole__head p, .qs-team .qs-principle p, .qs-team .qs-founder__quote, .qs-team .qs-founder__role, .qs-team .qs-team__note { color: var(--cy-ink-2) !important; }
+.qs-team .qs-agent__avatar, .qs-team .qs-agent__portrait, .qs-team .qs-founder__avatar { box-shadow: 0 0 0 2px var(--cy-neon), 0 0 22px rgba(33, 215, 255, .4) !important; }
+.qs-vm { background: var(--cy-obsidian) !important; color: var(--cy-ink) !important; border: 1px solid var(--cy-neon) !important; border-radius: 0 !important; }
+.qs-vm::backdrop { background: rgba(0, 0, 0, .75) !important; }
+
+/* ---------- Formulaires ---------- */
+input, textarea, select {
+  background: rgba(3, 5, 12, .8) !important; color: var(--cy-ink) !important;
+  border: 1px solid var(--cy-border) !important; border-radius: 0 !important;
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--cy-neon) !important; box-shadow: 0 0 0 1px var(--cy-neon), 0 0 18px var(--cy-neon-soft) !important; }
+::placeholder { color: var(--cy-ink-3) !important; }
+
+/* ---------- Pied de page ---------- */
+footer, .sm-footer, .qs-site-footer { background: #000 !important; border-top: 1px solid var(--cy-border) !important; color: var(--cy-ink-3) !important; }
+footer a { color: var(--cy-ink-2) !important; }
+footer a:hover { color: var(--cy-neon) !important; }
+
+@media (prefers-reduced-motion: reduce) { body::after { display: none; } }

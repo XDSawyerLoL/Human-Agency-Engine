@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="qs-booting">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -10,9 +10,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/home-2026.css?v=20261211.6">
+  <link rel="stylesheet" href="/home-2026.css?v=20261211.7">
 </head>
 <body class="qs-home">
+  <!-- Intro choc : une fois par session, cliquer ou appuyer sur une touche pour passer -->
+  <div class="qs-boot" id="qsBoot" aria-hidden="true">
+    <div class="qs-boot-core">
+      <img src="/assets/brand-2026/quantic-sillage-mark.svg?v=20260919.9" alt="" width="64" height="64">
+      <div class="qs-boot-log"></div>
+      <div class="qs-boot-bar"><i></i></div>
+      <small>Cliquez pour passer</small>
+    </div>
+    <div class="qs-boot-half qs-boot-top"></div>
+    <div class="qs-boot-half qs-boot-bottom"></div>
+  </div>
   <!-- Navigation de commandement -->
   <header class="qs-header">
     <nav class="qs-shell qs-nav" aria-label="Navigation principale">
@@ -26,6 +37,7 @@
 
       <div class="qs-nav-links">
         <a href="#experience">Expérience</a>
+        <a href="#qg-live">QG en direct</a>
         <a href="#infrastructure">Infrastructure</a>
         <a href="#ecosystem">Écosystème</a>
         <a href="/plans/">Offres</a>
@@ -53,6 +65,7 @@
   <aside class="qs-rail" aria-label="Repères de section">
     <a href="#genese" class="is-active" data-rail="genese"><span>01 GENÈSE</span><i></i></a>
     <a href="#experience" data-rail="experience"><span>02 EXPÉRIENCE</span><i></i></a>
+    <a href="#qg-live" data-rail="qg-live"><span>QG LIVE</span><i></i></a>
     <a href="#infrastructure" data-rail="infrastructure"><span>03 MONOLITHE</span><i></i></a>
     <a href="#ecosystem" data-rail="ecosystem"><span>04 ÉCOSYSTÈME</span><i></i></a>
     <a href="#offres" data-rail="offres"><span>05 DÉPLOIEMENT</span><i></i></a>
@@ -61,6 +74,13 @@
   <main>
     <!-- 01 // HERO MONOLITHIQUE + CANVAS OPTIQUE INTERACTIF -->
     <section class="qs-hero" id="genese">
+      <div class="qs-prism-stage" aria-hidden="true">
+        <div class="qs-prism" id="qsPrism">
+          <i class="qs-prism-layer qs-prism-main"></i>
+          <i class="qs-prism-layer qs-prism-red"></i>
+          <i class="qs-prism-layer qs-prism-cyan"></i>
+        </div>
+      </div>
       <div class="qs-hero-media" aria-hidden="true"></div>
       <canvas id="qsCanvas" aria-hidden="true"></canvas>
 
@@ -191,6 +211,44 @@
             <span>CRYPTOGRAPHIE RÉELLE : window.crypto.subtle (ECDSA P-256 / SHA-256) exécutée 100 % sur votre machine.</span>
             <span>Démonstration interactive · aucune donnée envoyée à un serveur.</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VITRINE DU QG EN DIRECT : données réelles poussées par le PC de Quantic Sillage (src/vitrine_live.js) -->
+    <section class="qs-section qs-live" id="qg-live">
+      <div class="qs-shell">
+        <div class="qs-sec-head" data-reveal>
+          <div>
+            <div class="qs-sec-code">LIVE // VITRINE DE L'ENTREPRISE</div>
+            <h2>Regardez l'entreprise<br>travailler. En direct.</h2>
+          </div>
+          <p class="qs-sec-sub">
+            Quantic Sillage, c'est un fondateur et onze agents IA déclarés comme tels. Ce plan affiche leur état réel, synchronisé depuis notre QG : qui est au bureau, qui confie quoi à qui, et les livrables qui passent le contrôle automatique.
+          </p>
+        </div>
+
+        <div class="qs-live-grid" data-reveal>
+          <div class="qs-live-floor" id="qsLiveFloor">
+            <img class="qs-live-plan" src="/assets/vitrine/qg-nuit.jpg" alt="Plan du siège virtuel de Quantic Sillage" loading="lazy">
+            <svg id="qsLiveBeams" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="qs-live-scan" aria-hidden="true"></div>
+            <div class="qs-live-now" id="qsLiveNow" aria-live="polite"></div>
+          </div>
+
+          <aside class="qs-live-hud">
+            <div class="qs-live-status" id="qsLiveStatus" data-s="off">CONNEXION…</div>
+            <small class="qs-live-age" id="qsLiveAge">Lecture de l'état du QG…</small>
+            <div class="qs-live-kpis">
+              <div><strong id="qsLivePresents">—</strong><small>agents au bureau</small></div>
+              <div><strong id="qsLiveEchanges">—</strong><small>échanges aujourd'hui</small></div>
+              <div><strong id="qsLiveValides">—</strong><small>livrables validés aujourd'hui</small></div>
+            </div>
+            <div class="qs-live-feed-title">JOURNAL DES ÉCHANGES</div>
+            <ul class="qs-live-feed" id="qsLiveFeed"><li class="is-empty">En attente du flux…</li></ul>
+            <p class="qs-live-note">Seuls l'état de présence, l'heure et le type d'échange sont publiés. Le contenu du travail reste privé. Le plan est un siège virtuel : les agents tournent sur un ordinateur du fondateur.</p>
+            <a class="qs-btn qs-btn-outline qs-btn-sm" href="/equipe/">Rencontrer l'équipe →</a>
+          </aside>
         </div>
       </div>
     </section>
@@ -554,11 +612,40 @@
           mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
         });
         hero.addEventListener("pointerleave", () => { mouse.x = -999; mouse.y = -999; });
+        const waves = [];
+        window.qsShock = (x, y) => waves.push({ x, y, r: 0 });
+        hero.addEventListener("pointerdown", e => {
+          if (e.target.closest("a, button")) return;
+          const r = canvas.getBoundingClientRect();
+          window.qsShock(e.clientX - r.left, e.clientY - r.top);
+          document.body.classList.remove("qs-shocked"); void document.body.offsetWidth;
+          document.body.classList.add("qs-shocked");
+          setTimeout(() => document.body.classList.remove("qs-shocked"), 700);
+        });
         const tick = () => {
           ctx.clearRect(0, 0, w, h);
+          for (let k = waves.length - 1; k >= 0; k--) {
+            const wv = waves[k];
+            wv.r += 16;
+            const life = 1 - wv.r / Math.max(w, h);
+            if (life <= 0) { waves.splice(k, 1); continue; }
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = `rgba(33, 215, 255, ${life * 0.8})`;
+            ctx.beginPath(); ctx.arc(wv.x, wv.y, wv.r, 0, Math.PI * 2); ctx.stroke();
+            ctx.strokeStyle = `rgba(255, 42, 61, ${life * 0.5})`;
+            ctx.beginPath(); ctx.arc(wv.x + 4, wv.y, wv.r * 0.94, 0, Math.PI * 2); ctx.stroke();
+            for (const n of nodes) {
+              const d = Math.hypot(n.x - wv.x, n.y - wv.y);
+              if (Math.abs(d - wv.r) < 30 && d > 0) {
+                n.vx += (n.x - wv.x) / d * 1.6 * life; n.vy += (n.y - wv.y) / d * 1.6 * life;
+              }
+            }
+          }
           for (let i = 0; i < nodes.length; i++) {
             const a = nodes[i];
             a.x += a.vx; a.y += a.vy;
+            const sp = Math.hypot(a.vx, a.vy);
+            if (sp > 0.35) { a.vx *= 0.96; a.vy *= 0.96; }
             if (a.x < 0 || a.x > w) a.vx *= -1;
             if (a.y < 0 || a.y > h) a.vy *= -1;
             const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
@@ -739,5 +826,6 @@
       });
     })();
   </script>
+  <script src="/qs-futur.js?v=20261211.1" defer></script>
 </body>
 </html>
