@@ -232,7 +232,7 @@ footer a:hover { color: var(--cy-neon) !important; }
 /* Le fond WebGL passe derrière tout : la page devient transparente */
 html.qs-engine:root body, html.qs-engine:root body[class][class][class] { background: transparent !important; }
 html.qs-engine.qs-nogl:root body[class][class][class], html.qs-engine.qs-nogl:root body { background: var(--cy-void) !important; }
-.qs-gl { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; display: block; }
+.qs-gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
 /* Sur l'accueil, les sections laissent voir le fond */
 html.qs-engine body.qs-home .qs-section, html.qs-engine body.qs-home .qs-section-alt, html.qs-engine body.qs-home .qs-live { background: rgba(3, 5, 12, .5) !important; }
 html.qs-engine body.qs-home .qs-hero { background: transparent !important; }
@@ -310,3 +310,11 @@ html.qs-xray body :is(h1, h2, h3, p, li, a, span, strong) { color: #ff8a95 !impo
 .qs-idle p.in { animation: qs-idle-txt 3.2s ease both; }
 @keyframes qs-idle-txt { 0% { opacity: 0; letter-spacing: .3em; filter: blur(10px); } 15%, 80% { opacity: 1; letter-spacing: -.03em; filter: none; } 100% { opacity: 0; filter: blur(6px); } }
 .qs-idle small { font: 10px var(--cy-mono); letter-spacing: .3em; color: var(--cy-neon); text-transform: uppercase; }
+
+
+/* Petits écrans : aucun titre ne doit dépasser de l'écran */
+@media (max-width: 480px) {
+  main h1, main h2 { overflow-wrap: break-word; hyphens: auto; }
+  .q-download-hero h1 { font-size: clamp(32px, 10.5vw, 56px) !important; }
+  .q-download-status { white-space: normal; max-width: 100%; }
+}
