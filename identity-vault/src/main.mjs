@@ -583,12 +583,12 @@ function startBridge(){
 
 function createWindow(){
   const win=new BrowserWindow({
-    width:980,
-    height:860,
-    minWidth:760,
+    width:1120,
+    height:820,
+    minWidth:820,
     minHeight:640,
-    backgroundColor:"#f5f7f9",
-    title:`Quantic Identity Vault ${app.getVersion()}`,
+    backgroundColor:"#f5f8ff",
+    title:`Hub Quantic · Identity Vault ${app.getVersion()}`,
     webPreferences:{
       preload:join(__dirname,"preload.cjs"),
       contextIsolation:true,

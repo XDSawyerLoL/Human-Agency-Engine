@@ -1,0 +1,50 @@
+/* Quantic ID (/quantic/) — passage au thème cyberpunk (11/12/2026). Chargé après quantic-hub.css et qs-cyber.css. */
+:root {
+  --bg-page: #03050c;
+  --bg-surface: #0a1126;
+  --bg-tint: #070c20;
+  --bg-tint-cyan: #061a2a;
+  --ink: #eef4ff;
+  --ink-secondary: #98aed4;
+  --accent-blue: #21d7ff;
+  --border: rgba(33, 215, 255, .2);
+  --ok: #7dffcf; --ok-bg: rgba(125, 255, 207, .08); --ok-border: rgba(125, 255, 207, .4);
+  --warn: #ffb547; --warn-bg: rgba(255, 181, 71, .08); --warn-border: rgba(255, 181, 71, .4);
+  --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-xl: 0px;
+  --shadow: none; --shadow-hover: 0 0 40px rgba(33, 215, 255, .18);
+}
+.qh-topbar { background: rgba(3, 5, 12, .82) !important; border-bottom: 1px solid var(--border) !important; backdrop-filter: blur(18px); }
+.qh-topbar a, .qh-links a { color: var(--ink-secondary) !important; font-family: var(--cy-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; background: transparent !important; }
+.qh-links a:hover, .qh-nav-active { color: var(--cy-neon) !important; }
+.qh-eyebrow, .qh-kicker, .qh-keynote-kicker, .qh-proto-tag, .qh-shift-badge {
+  background: transparent !important; color: var(--cy-signal) !important; border: 1px solid rgba(255, 42, 61, .4) !important;
+  border-radius: 0 !important; font-family: var(--cy-mono); letter-spacing: .18em; text-transform: uppercase;
+}
+.qh-hero h1, .qh-section h2, .qh-keynote h2 { text-transform: uppercase; letter-spacing: -.02em; }
+.qh-hero h1 span, .qh-hero h1 em {
+  background: linear-gradient(90deg, #21d7ff, #9ff0ff 50%, #ff2a3d) !important;
+  -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important;
+}
+.qh-card, .qh-shift-card, .qh-shift-card.old, .qh-proto-card, .qh-state-card, .qh-stat, .qh-stats-strip > *, .qh-keynote-inner {
+  background: linear-gradient(135deg, rgba(33, 215, 255, .06), rgba(7, 12, 32, .94) 45%) !important;
+  border: 1px solid var(--border) !important; border-radius: 0 !important; box-shadow: none !important;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+.qh-card:hover, .qh-shift-card:hover { border-color: var(--cy-neon) !important; box-shadow: inset 0 0 0 1px var(--cy-neon), 0 0 40px rgba(33, 215, 255, .18) !important; }
+.qh-shift-card.old { opacity: .75; }
+.qh-card-icon, .qh-step-num { background: var(--cy-neon-soft) !important; color: var(--cy-neon) !important; border-radius: 0 !important; border: 1px solid var(--border); }
+.qh-stat-big { color: var(--cy-neon) !important; font-family: var(--cy-mono); text-shadow: 0 0 18px rgba(33, 215, 255, .5); }
+.qh-state-card[data-state="ready"] { border-color: var(--ok-border) !important; }
+.qh-state-pill { border-radius: 0 !important; background: rgba(3, 5, 12, .8) !important; color: var(--cy-neon) !important; border: 1px solid var(--border) !important; font-family: var(--cy-mono); }
+.qh-btn {
+  border-radius: 0 !important; font-family: var(--cy-mono) !important; text-transform: uppercase; letter-spacing: .08em; font-size: 12.5px !important;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+.qh-btn-primary { background: linear-gradient(90deg, rgba(33, 215, 255, .95), rgba(33, 215, 255, .75)) !important; color: #02040a !important; box-shadow: none !important; border: 0 !important; }
+.qh-btn-secondary, .qh-btn:not(.qh-btn-primary) { background: rgba(3, 5, 12, .8) !important; color: var(--cy-neon) !important; border: 1px solid var(--cy-neon) !important; box-shadow: inset 0 0 18px var(--cy-neon-soft) !important; }
+.qh-btn:hover { background: #eafcff !important; color: #02040a !important; filter: drop-shadow(0 0 14px var(--cy-neon)); }
+.qh-section, .qh-shift, .qh-hero { background: transparent !important; }
+.qh-section:nth-of-type(even) { background: linear-gradient(180deg, rgba(7, 12, 32, .6), transparent) !important; border-top: 1px solid var(--border); }
+.qh-mark-ok { color: var(--ok) !important; }
+.qh-mark-x { color: var(--cy-signal) !important; }
+code, pre { background: rgba(3, 5, 12, .8) !important; color: var(--cy-neon) !important; border: 1px solid var(--border); border-radius: 0 !important; }
