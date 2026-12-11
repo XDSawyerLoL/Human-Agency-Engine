@@ -1577,3 +1577,26 @@ body.qs-shocked .qs-prism { --split: 18px !important; }
   .qs-quantum-stage { width: 120%; right: -35%; opacity: .55; }
   .qs-quantum-hud { display: none; }
 }
+
+
+/* ---------- Menu Produits de l'accueil ---------- */
+.qs-nav-drop { position: relative; display: inline-flex; }
+.qs-nav-drop-btn {
+  font: 600 12.5px/1 Inter, system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--ink-secondary); background: none; border: 0; padding: 8px 13px; border-radius: 6px; cursor: pointer;
+}
+.qs-nav-drop:hover .qs-nav-drop-btn, .qs-nav-drop:focus-within .qs-nav-drop-btn { color: #fff; background: rgba(33, 215, 255, .12); }
+.qs-prodbar {
+  position: absolute; top: calc(100% + 10px); left: 0; z-index: 60; min-width: 250px;
+  display: grid; gap: 2px; padding: 10px;
+  background: rgba(4, 8, 20, .96); border: 1px solid rgba(33, 215, 255, .35);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 30px rgba(33, 215, 255, .12);
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity .2s var(--ease), transform .2s var(--ease), visibility .2s;
+}
+.qs-prodbar::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.qs-nav-drop:hover .qs-prodbar, .qs-nav-drop:focus-within .qs-nav-drop .qs-prodbar, .qs-nav-drop:focus-within .qs-prodbar { opacity: 1; visibility: visible; transform: none; }
+.qs-nav-links .qs-prodbar a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 0; }
+.qs-nav-links .qs-prodbar a:hover { background: rgba(33, 215, 255, .1); color: #fff; }
+.qs-prodbar img { width: 22px; height: 22px; object-fit: contain; }

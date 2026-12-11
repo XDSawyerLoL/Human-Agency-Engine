@@ -20,9 +20,9 @@ const canonical=[
   ["/downloads/","Produits & outils"]
 ];
 const navSources=[
-  ["public/index.html","q-links"],
+  ["public/index.html","qs-prodbar"],
   ["public/downloads/index.html","q-links"],
-  ["public/quantic/index.html","q-links"],
+  ["public/quantic/index.html","qh-links"],
   ["public/pulse/index.html","q-sillage-global-links"],
   ["public/news/index.html","q-links"],
   ["public/providence-v15-shell.js","q-global-links"],
