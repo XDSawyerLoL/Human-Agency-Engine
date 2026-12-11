@@ -1226,3 +1226,123 @@ a { color: inherit; text-decoration: none; }
   .qs-control-grid, .qs-metrics-mini { grid-template-columns: 1fr; }
   .qs-monolith-inner { padding: 30px 22px; }
 }
+
+/* =====================================================================
+   COUCHE CYBERPUNK (11/12) : néon cyan, rouge signal, coins coupés, glitch
+   Le logo officiel n'est pas modifié.
+   ===================================================================== */
+:root {
+  --neon: #21d7ff;
+  --neon-soft: rgba(33, 215, 255, 0.14);
+  --signal: #ff2a3d;
+  --signal-soft: rgba(255, 42, 61, 0.16);
+  --cut: 14px;
+}
+
+/* Lignes de balayage plus présentes + léger scintillement */
+body.qs-home::after {
+  background:
+    repeating-linear-gradient(to bottom, rgba(33, 215, 255, 0.035) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 90% at 50% 40%, transparent 60%, rgba(0, 0, 0, 0.55) 100%);
+  animation: qs-flicker 7s steps(1) infinite;
+}
+@keyframes qs-flicker { 0%, 96%, 100% { opacity: 1; } 97% { opacity: .82; } 98% { opacity: 1; } 99% { opacity: .9; } }
+
+/* Boutons : coins coupés, néon au lieu des aplats bleus */
+.qs-btn {
+  border-radius: 0 !important;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.qs-btn-primary {
+  background: linear-gradient(90deg, rgba(33, 215, 255, 0.95), rgba(33, 215, 255, 0.75));
+  color: #02040a;
+  box-shadow: none;
+  text-shadow: none;
+}
+.qs-btn-primary:hover {
+  background: #eafcff;
+  filter: drop-shadow(0 0 14px var(--neon)) drop-shadow(0 0 2px var(--neon));
+}
+.qs-btn-outline {
+  background: rgba(3, 5, 12, 0.8);
+  color: var(--neon);
+  border-color: var(--neon);
+  box-shadow: inset 0 0 18px var(--neon-soft);
+}
+.qs-btn-outline:hover { background: var(--neon-soft); color: #eafcff; }
+.qs-btn-danger, .qs-btn-danger:hover {
+  background: var(--signal-soft);
+  color: var(--signal);
+  border-color: var(--signal);
+}
+
+/* Titres : séparation chromatique cyan / rouge + glitch ponctuel */
+.qs-hero h1, .qs-section h2 {
+  text-shadow: -2px 0 rgba(255, 42, 61, 0.55), 2px 0 rgba(33, 215, 255, 0.55);
+}
+.qs-hero h1 { animation: qs-glitch 5.5s infinite; }
+@keyframes qs-glitch {
+  0%, 91%, 100% { transform: none; text-shadow: -2px 0 rgba(255,42,61,.55), 2px 0 rgba(33,215,255,.55); clip-path: none; }
+  92% { transform: translate(-3px, 1px) skewX(-6deg); text-shadow: -6px 0 #ff2a3d, 6px 0 #21d7ff; clip-path: inset(10% 0 55% 0); }
+  93% { transform: translate(4px, -1px); text-shadow: 5px 0 #ff2a3d, -5px 0 #21d7ff; clip-path: inset(48% 0 12% 0); }
+  94% { transform: translate(-1px, 0); clip-path: none; }
+}
+.qs-hero h1 .qs-grad {
+  background: linear-gradient(90deg, #21d7ff 0%, #9ff0ff 45%, #21d7ff 70%, #ff2a3d 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: qs-sweep 6s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(33, 215, 255, 0.45));
+}
+@keyframes qs-sweep { to { background-position: -220% 0; } }
+
+/* Cartes et consoles : angles HUD, bord néon au survol, plus de rondeurs */
+.qs-card, .qs-price-card, .qs-node-card, .qs-console, .qs-monolith-hero, .qs-spec-box, .qs-m-box, .qs-key-readout {
+  border-radius: 0 !important;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+.qs-card, .qs-price-card, .qs-console {
+  border-color: rgba(33, 215, 255, 0.22) !important;
+  background-image: linear-gradient(135deg, rgba(33, 215, 255, 0.06), transparent 40%) !important;
+}
+.qs-card:hover, .qs-price-card:hover {
+  border-color: var(--neon) !important;
+  box-shadow: inset 0 0 0 1px var(--neon), 0 0 40px rgba(33, 215, 255, 0.18);
+}
+
+/* Étiquettes et codes de section en rouge signal */
+.qs-sec-code, .qs-sys-tag { color: var(--signal) !important; letter-spacing: .18em; }
+.qs-sec-code::before { content: "▮ "; color: var(--signal); }
+.qs-tag, .qs-tag-cyan, .qs-node-badge { border-radius: 0 !important; }
+
+/* Console : texte néon, alertes en rouge signal */
+.qs-node-card.is-verified { border-color: var(--neon) !important; box-shadow: inset 0 0 30px var(--neon-soft); }
+.qs-node-card.is-attacked { border-color: var(--signal) !important; box-shadow: inset 0 0 30px var(--signal-soft); animation: qs-alarm .5s steps(2) 3; }
+@keyframes qs-alarm { 50% { background: var(--signal-soft); } }
+
+/* Monolithe : arêtes cyan + cœur rouge qui pulse */
+.qs-f { border-color: rgba(33, 215, 255, 0.75); }
+.qs-f-top { background: linear-gradient(90deg, #21d7ff, #ff2a3d); }
+.qs-f-front::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 46%;
+  width: 10px; height: 10px; margin: -5px;
+  background: var(--signal);
+  box-shadow: 0 0 18px var(--signal), 0 0 40px var(--signal);
+  animation: qs-beam 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qs-hero h1, .qs-hero h1 .qs-grad, body.qs-home::after, .qs-f-front::before { animation: none !important; }
+}
+.qs-nav-pill {
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--neon) !important;
+  border: 1px solid var(--neon) !important;
+  box-shadow: inset 0 0 14px var(--neon-soft) !important;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.qs-nav-pill:hover { background: var(--neon) !important; color: #02040a !important; }
