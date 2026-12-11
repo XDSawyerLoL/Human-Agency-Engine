@@ -31,7 +31,9 @@ async function probe({timeoutMs=1200}={}){
       return {ok:false,installed:true,identityAvailable:false,reason:'identity_inactive',version,label};
     }
     if(!keyId){
-      return {ok:false,installed:true,identityAvailable:false,reason:'invalid_identity_status',version,label};
+      // Identity Vault déverrouillé mais ce site n'est pas encore autorisé : il ne révèle la clé
+      // qu'après l'accord de la personne, donné dans sa fenêtre lors de la première signature.
+      return {ok:false,installed:true,identityAvailable:true,reason:'site_approval_required',version,label};
     }
     return {ok:true,installed:true,identityAvailable:true,version,keyId,label,appVersion:typeof data?.appVersion==='string'?data.appVersion:''};
   }catch(error){

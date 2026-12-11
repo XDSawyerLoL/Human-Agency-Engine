@@ -17,6 +17,8 @@ const HARDWARE_VENDOR_ID=0xcafe;
 const HARDWARE_PRODUCT_ID=0x5148;
 const isPortable=Boolean(process.env.PORTABLE_EXECUTABLE_DIR);
 const allowedOrigins=new Set([
+  "https://quanticsillage.com",
+  "https://www.quanticsillage.com",
   "https://mediumorchid-badger-314305.hostingersite.com",
   "https://xdsawyerlol.github.io",
   "https://swapp.tv",

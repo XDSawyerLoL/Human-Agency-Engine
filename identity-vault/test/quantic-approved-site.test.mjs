@@ -8,6 +8,10 @@ test('SWAPP is an explicitly allowed origin, no broad https wildcard',()=>{
  assert.match(source,/"https:\/\/www\.swapp\.tv"/);
  assert.doesNotMatch(source,/Access-Control-Allow-Origin"\s*:\s*"\*"/);
 });
+test('quanticsillage.com is an explicitly allowed origin (site officiel)',()=>{
+ assert.match(source,/"https:\/\/quanticsillage\.com"/);
+ assert.match(source,/"https:\/\/www\.quanticsillage\.com"/);
+});
 test('Quantic ID only signs on website approval and site-matching audience',()=>{
  assert.match(source,/approveQuanticSiteOrigin\(origin,input\.audience\)/);
  assert.match(source,/if\(!internalMail&&audience!==origin\)throw new Error\("quantic_audience_must_match_site"\)/);
