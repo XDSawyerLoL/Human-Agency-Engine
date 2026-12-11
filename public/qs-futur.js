@@ -5,7 +5,7 @@
   const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- 1. Déchiffrement de texte (lettres qui se stabilisent) ---------- */
-  const GLYPHES = "█▓▒░<>/\\|#%&@$*+=01ΛΣΞΨ";
+  const GLYPHES = "ABCDEFGHKLMNPRSTUVXZ0123456789#&$%";
   function dechiffrer(el, duree = 900) {
     if (!el || calme) return;
     const noeuds = [];

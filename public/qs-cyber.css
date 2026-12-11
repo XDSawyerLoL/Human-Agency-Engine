@@ -19,7 +19,7 @@
 
 /* ---------- Base ---------- */
 html { background: var(--cy-void) !important; }
-html body, html body.sm-page, html body[class] {
+html body, html:root body.sm-page, html:root body[class][class] {
   background:
     radial-gradient(70% 50% at 80% 0%, rgba(33, 215, 255, .08), transparent 70%),
     radial-gradient(50% 40% at 0% 30%, rgba(255, 42, 61, .05), transparent 70%),
@@ -155,3 +155,73 @@ footer a { color: var(--cy-ink-2) !important; }
 footer a:hover { color: var(--cy-neon) !important; }
 
 @media (prefers-reduced-motion: reduce) { body::after { display: none; } }
+
+/* ---------- Effets communs (qs-fx.js) ---------- */
+.qs-fx-curtain {
+  position: fixed; inset: 0; z-index: 9995; pointer-events: none;
+  display: grid; place-items: center;
+  background: #000;
+  clip-path: inset(0 0 100% 0);
+  animation: qs-fx-open .6s cubic-bezier(.77, 0, .18, 1) both;
+  transition: clip-path .4s cubic-bezier(.77, 0, .18, 1);
+}
+@keyframes qs-fx-open { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
+.qs-fx-curtain.is-done { animation: none; clip-path: inset(0 0 100% 0); }
+.qs-fx-curtain.is-closing { animation: none; clip-path: inset(0 0 0 0); }
+.qs-fx-curtain i { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--cy-neon); box-shadow: 0 0 24px 4px var(--cy-neon); }
+.qs-fx-curtain b { font: 700 12px var(--cy-mono); letter-spacing: .3em; color: var(--cy-neon); text-shadow: 0 0 12px var(--cy-neon); }
+.qs-fx-cursor, .qs-fx-cursor * { cursor: none !important; }
+.qs-fx-cursor input, .qs-fx-cursor textarea { cursor: text !important; }
+.qs-fx-dot, .qs-fx-ring { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; border-radius: 50%; }
+.qs-fx-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--cy-neon); box-shadow: 0 0 10px var(--cy-neon); }
+.qs-fx-ring {
+  width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border: 1px solid rgba(33, 215, 255, .7);
+  transition: width .25s, height .25s, margin .25s, border-color .25s, background .25s;
+}
+.qs-fx-ring.is-hot { width: 58px; height: 58px; margin: -29px 0 0 -29px; border-color: var(--cy-signal); background: rgba(255, 42, 61, .08); }
+.qs-fx-wave {
+  position: fixed; z-index: 9998; pointer-events: none;
+  width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+  border: 2px solid var(--cy-neon); box-shadow: 0 0 18px var(--cy-neon), inset 0 0 10px var(--cy-neon);
+  animation: qs-fx-wave .7s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+@keyframes qs-fx-wave { to { transform: scale(14); opacity: 0; border-width: .5px; } }
+/* Glitch au survol des boutons */
+.sm-btn:hover, .qs-btn:hover, .qh-btn:hover, .qs-site-id:hover, .qs-site-contact:hover { animation: qs-fx-btn .35s steps(2) 1; }
+@keyframes qs-fx-btn { 30% { transform: translate(-2px, 1px); filter: drop-shadow(3px 0 var(--cy-signal)) drop-shadow(-3px 0 var(--cy-neon)); } 60% { transform: translate(2px, -1px); } }
+@media (prefers-reduced-motion: reduce) { .qs-fx-curtain { display: none; } }
+
+/* ---------- Équipe : état en direct + portraits holographiques ---------- */
+.qs-live-badge {
+  margin-left: auto; padding: 4px 8px; font: 700 10px var(--cy-mono); letter-spacing: .12em; text-transform: uppercase;
+  border: 1px solid currentColor; color: var(--cy-ink-3);
+}
+.qs-agent__top { display: flex; align-items: center; gap: 8px; }
+.qs-live-badge[data-p="present"] { color: var(--cy-neon); box-shadow: 0 0 12px rgba(33, 215, 255, .35); }
+.qs-live-badge[data-p="action"] { color: var(--cy-signal); box-shadow: 0 0 14px rgba(255, 42, 61, .5); animation: qs-beam 1s ease-in-out infinite; }
+.qs-live-badge[data-p="veille"] { color: #ffb547; }
+.qs-team .qs-agent[data-p="absent"] .qs-agent__portrait img { filter: grayscale(.9) brightness(.7); }
+.qs-team .qs-agent__portrait { position: relative; overflow: hidden; }
+.qs-team .qs-agent__portrait::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: repeating-linear-gradient(180deg, rgba(33, 215, 255, .18) 0 1px, transparent 1px 3px), linear-gradient(180deg, transparent 40%, rgba(33, 215, 255, .35) 50%, transparent 60%);
+  background-size: 100% 100%, 100% 300%;
+  animation: qs-holo 3.5s linear infinite;
+  mix-blend-mode: screen;
+}
+@keyframes qs-holo { from { background-position: 0 0, 0 -150%; } to { background-position: 0 0, 0 150%; } }
+.qs-team .qs-agent:hover .qs-agent__portrait img { animation: qs-holo-glitch .4s steps(2) 2; }
+@keyframes qs-holo-glitch { 50% { transform: translate(2px, -1px); filter: hue-rotate(90deg) saturate(2); } }
+.qs-live-strip-team {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; padding: 10px 16px;
+  border: 1px solid var(--cy-border); background: rgba(3, 5, 12, .8); text-decoration: none;
+  font: 12px var(--cy-mono); letter-spacing: .08em; color: var(--cy-ink-2);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.qs-live-strip-team b { color: var(--cy-ink); font-weight: 700; }
+.qs-live-strip-team em { font-style: normal; color: var(--cy-neon); }
+.qs-live-strip-team .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--cy-ink-3); }
+.qs-live-strip-team[data-s="live"] .dot { background: var(--cy-signal); box-shadow: 0 0 10px var(--cy-signal); animation: qs-beam 1s ease-in-out infinite; }
+.qs-live-strip-team[data-s="closed"] .dot { background: #ffb547; }
+@keyframes qs-beam { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }

@@ -1,0 +1,56 @@
+/* Pages construites sur quantic-system-v6 / brand-2026 (offres, téléchargements…) : bascule cyberpunk (11/12/2026).
+   Chargé après qs-cyber.css. */
+:root, body {
+  --qs-bg: #03050c; --qs-bg-2: #070c20; --qs-surface: #0a1126; --qs-surface-soft: #070c20;
+  --qs-ink: #eef4ff; --qs-ink-2: #c7d6f2; --qs-muted: #98aed4; --qs-muted-2: #6278a1;
+  --qs-line: rgba(33, 215, 255, .16); --qs-line-strong: rgba(33, 215, 255, .3);
+  --qs-cyan: #21d7ff; --qs-cyan-soft: rgba(33, 215, 255, .1); --qs-teal: #7dffcf;
+  --qs-navy: #000; --qs-navy-2: #070c20;
+  --qs-radius-xl: 0px; --qs-radius-lg: 0px; --qs-radius-md: 0px; --qs-radius-sm: 0px;
+  --qs-shadow-sm: none; --qs-shadow-md: none; --qs-shadow-lg: 0 0 40px rgba(33, 215, 255, .12);
+  --qs26-ink: #eef4ff; --qs26-muted: #98aed4; --qs26-blue: #21d7ff; --qs26-blue2: #21d7ff;
+  --qs26-line: rgba(33, 215, 255, .18); --qs26-surface: rgba(10, 17, 38, .9); --qs26-shadow: none;
+}
+
+/* ---------- Offres (plans/pricing.css) ---------- */
+html body article, .pricing-card, .pricing-enterprise, .pricing-step, .pricing-faq details {
+  background: linear-gradient(135deg, rgba(33, 215, 255, .06), rgba(7, 12, 32, .94) 45%) !important;
+  border: 1px solid var(--cy-border) !important; border-radius: 0 !important; box-shadow: none !important; color: var(--cy-ink) !important;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+.pricing-card.is-featured, .pricing-card[class*="featured"], .pricing-card:hover { border-color: var(--cy-neon) !important; box-shadow: inset 0 0 0 1px var(--cy-neon), 0 0 40px rgba(33, 215, 255, .18) !important; }
+.pricing-card *, .pricing-enterprise * { color: inherit; }
+.pricing-card p, .pricing-card li, .pricing-enterprise p { color: var(--cy-ink-2) !important; }
+.pricing-ribbon { background: var(--cy-signal) !important; color: #fff !important; border-radius: 0 !important; font-family: var(--cy-mono); letter-spacing: .1em; }
+.pricing-button {
+  border-radius: 0 !important; font-family: var(--cy-mono) !important; text-transform: uppercase; letter-spacing: .08em;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  background: rgba(3, 5, 12, .8) !important; color: var(--cy-neon) !important; border: 1px solid var(--cy-neon) !important; box-shadow: inset 0 0 18px var(--cy-neon-soft) !important;
+}
+.pricing-button.pricing-primary-action { background: linear-gradient(90deg, rgba(33, 215, 255, .95), rgba(33, 215, 255, .75)) !important; color: #02040a !important; border-color: transparent !important; }
+.pricing-button:hover { background: #eafcff !important; color: #02040a !important; filter: drop-shadow(0 0 14px var(--cy-neon)); }
+[class*="pricing-price"], [class*="pricing-amount"] { color: #fff !important; font-family: var(--cy-mono); text-shadow: 0 0 18px rgba(33, 215, 255, .45); }
+
+/* ---------- Téléchargements et pages « q- » (quantic.css / premium-v5) ---------- */
+html body .q-band, html body .q-service, html body .q-download-card, html body .q-download-note, html body .q-card {
+  background: linear-gradient(135deg, rgba(33, 215, 255, .06), rgba(7, 12, 32, .94) 45%) !important;
+  border: 1px solid var(--cy-border) !important; border-radius: 0 !important; box-shadow: none !important; color: var(--cy-ink) !important;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+html body .q-download-card:hover, html body .q-service:hover { border-color: var(--cy-neon) !important; box-shadow: inset 0 0 0 1px var(--cy-neon), 0 0 40px rgba(33, 215, 255, .18) !important; }
+html body .q-download-card p, html body .q-service p, html body .q-band p, html body .q-download-note { color: var(--cy-ink-2) !important; }
+html body .q-download-card strong, html body .q-band strong, html body .q-service strong { background: transparent !important; color: var(--cy-ink) !important; }
+html body .q-download-card h2, html body .q-download-card h3 { color: #fff !important; }
+html body .q-download-status, html body .q-service-state, html body .q-trust-state, html body .q-download-card span:not([class]) {
+  background: transparent !important; border: 1px solid currentColor !important; border-radius: 0 !important;
+  color: var(--cy-neon) !important; font-family: var(--cy-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+}
+html body .q-download-status.preview, html body .q-trust-state.warn { color: #ffb547 !important; }
+html body .q-trust-state.ok { color: #7dffcf !important; }
+html body .q-button, html body .q-download-action {
+  border-radius: 0 !important; font-family: var(--cy-mono) !important; text-transform: uppercase; letter-spacing: .06em; font-size: 11.5px !important;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  background: rgba(3, 5, 12, .8) !important; color: var(--cy-neon) !important; border: 1px solid var(--cy-neon) !important; box-shadow: inset 0 0 14px var(--cy-neon-soft) !important;
+}
+html body .q-button:not(.secondary), html body .q-download-action.primary { background: linear-gradient(90deg, rgba(33, 215, 255, .95), rgba(33, 215, 255, .75)) !important; color: #02040a !important; border-color: transparent !important; }
+html body .q-button:hover, html body .q-download-action:hover { background: #eafcff !important; color: #02040a !important; filter: drop-shadow(0 0 12px var(--cy-neon)); }
