@@ -8,6 +8,7 @@ import { installEmbeddedQuanticRelay } from './src/quantic_embedded_relay.js';
 import { installQuanticPulse } from './src/quantic_pulse.js';
 import { installQuanticIdentity, requireQuanticIdentity } from './src/quantic_identity.js';
 import { installMairaiyVoiceProxy } from './src/mairaiy_voice_proxy.js';
+import { installAgentVoiceMessages } from './src/agent_voice_messages.js';
 import { EvidenceStore } from './src/store.js';
 import { collectWorldSignals } from './src/sources.js';
 import { collectBreadthSignals } from './src/breadth_sources.js';
@@ -54,6 +55,7 @@ app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { poli
 app.use(compression());
 installEmbeddedQuanticRelay(app);
 installQuanticPulse(app);
+installAgentVoiceMessages(app); // avant express.json global (64 ko) et la porte Quantic ID : depot public des messages vocaux
 app.use(express.json({ limit: '64kb' }));
 installMairaiyVoiceProxy(app);
 installQuanticIdentity(app);

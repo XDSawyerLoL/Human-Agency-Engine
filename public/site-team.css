@@ -71,3 +71,32 @@
   .qs-team .qs-grid--page{grid-template-columns:1fr}
   .qs-team .qs-agent__portrait{width:72px;height:72px}
 }
+/* Contact des agents IA (mail + message vocal), 11/12/2026 */
+.qs-contact{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.qs-contact__mail{font-size:13px;color:#21d7ff;text-decoration:none;word-break:break-all}
+.qs-contact__mail:hover{text-decoration:underline}
+.qs-contact__voice{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border:0;border-radius:12px;background:linear-gradient(135deg,#21d7ff,#3286ff);color:#fff;font:600 14px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s cubic-bezier(.22,1,.36,1)}
+.qs-contact__voice:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(50,134,255,.35)}
+.qs-contact__voice:focus-visible{outline:2px solid #21d7ff;outline-offset:3px}
+.qs-contact__voice svg{width:18px;height:18px;stroke:currentColor}
+.qs-vm{border:0;border-radius:22px;padding:0;max-width:440px;width:calc(100% - 32px);color:#192a48;background:#fff;box-shadow:0 18px 60px rgba(15,32,43,.08)}
+.qs-vm::backdrop{background:rgba(7,12,32,.6)}
+.qs-vm__in{padding:26px;display:flex;flex-direction:column;gap:14px;font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.qs-vm h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.5px}
+.qs-vm p{margin:0;color:#586782;font-size:14px}
+.qs-vm__rec{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:#edf3ff}
+.qs-vm__btn{border:0;border-radius:12px;padding:10px 16px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;background:#3286ff;color:#fff}
+.qs-vm__btn[disabled]{opacity:.5;cursor:default}
+.qs-vm__btn--ghost{background:#fff;color:#192a48;border:1px solid #d9e3fa}
+.qs-vm__time{font-variant-numeric:tabular-nums;color:#192a48;font-weight:600}
+.qs-vm__dot{width:10px;height:10px;border-radius:50%;background:#d9e3fa}
+.qs-vm--rec .qs-vm__dot{background:#ff3b5c;animation:qs-vm-pulse 1s infinite}
+@keyframes qs-vm-pulse{50%{opacity:.3}}
+.qs-vm label{font-size:14px;color:#192a48}
+.qs-vm input[type=email]{width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border:1px solid #d9e3fa;border-radius:12px;font:15px Inter,system-ui,sans-serif}
+.qs-vm__check{display:flex;gap:8px;align-items:flex-start;font-size:13px!important;color:#586782!important}
+.qs-vm__hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.qs-vm__actions{display:flex;gap:10px;justify-content:flex-end}
+.qs-vm__status{min-height:20px;font-size:14px}
+.qs-vm__status--ok{color:#0a8f5a}.qs-vm__status--err{color:#c62b47}
+.qs-vm audio{width:100%}
