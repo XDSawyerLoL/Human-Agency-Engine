@@ -3,6 +3,16 @@ import {createHash,createPublicKey,randomBytes,verify} from 'node:crypto';
 
 const COOKIE='quantic_id_session';
 const AUDIENCE='quantic-sillage';
+// Identity Vault exige audience === origine de la page (anti-hameçonnage). On signe donc pour l'adresse
+// exacte du site quand elle est connue ; 'quantic-sillage' reste accepté pour les anciens clients.
+const SITE_AUDIENCES=new Set(String(process.env.QUANTIC_ID_SITE_ORIGINS||'https://quanticsillage.com,https://www.quanticsillage.com')
+  .split(',').map(s=>s.trim()).filter(Boolean));
+function audienceFor(req){
+  const origin=String(req?.headers?.origin||'');
+  if(SITE_AUDIENCES.has(origin))return origin;
+  if(process.env.NODE_ENV!=='production'&&/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/.test(origin))return origin;
+  return AUDIENCE;
+}
 const CHALLENGE_TTL=120000;
 const SESSION_TTL=12*60*60*1000;
 const PRESENCE_LEASE_MS=Math.max(250,Number(process.env.QUANTIC_ID_PRESENCE_LEASE_MS||12000));
@@ -70,14 +80,14 @@ function sessionFromRequest(req,{requirePresence=true}={}){
   if(requirePresence&&(!session.presenceUntil||session.presenceUntil<=now()))return null;
   return session;
 }
-export function verifyIdentityProof(proof,expectedChallenge){
+export function verifyIdentityProof(proof,expectedChallenge,expectedAudience=AUDIENCE){
   if(!proof||typeof proof!=='object')return{error:'identity_proof_required'};
   const publicKey=clean(proof.publicKey,1600),proofKeyId=clean(proof.keyId,90),payload=String(proof.payload||''),signature=clean(proof.signature,1400);
   const algorithm=clean(proof.algorithm||'ed25519',80);
   if(!publicKey||!proofKeyId||!payload||!signature)return{error:'identity_proof_required'};
   let parsed;
   try{parsed=JSON.parse(payload)}catch{return{error:'identity_proof_invalid'}}
-  if(parsed.challenge!==expectedChallenge||parsed.audience!==AUDIENCE||parsed.keyId!==proofKeyId)return{error:'identity_proof_invalid'};
+  if(parsed.challenge!==expectedChallenge||parsed.audience!==expectedAudience||parsed.keyId!==proofKeyId)return{error:'identity_proof_invalid'};
   try{if(keyId(publicKey)!==proofKeyId)return{error:'identity_proof_invalid'}}catch{return{error:'identity_proof_invalid'}}
   try{
     const key=createPublicKey({key:decodeBase64Url(publicKey),type:'spki',format:'der'});
@@ -98,8 +108,9 @@ export function verifyIdentityProof(proof,expectedChallenge){
 function issueChallenge(meta={}){
   cleanup();
   const challenge=encodeBase64Url(randomBytes(32));
-  challenges.set(challenge,{expiresAt:now()+CHALLENGE_TTL,...meta});
-  return{challenge,audience:AUDIENCE,expiresAt:new Date(now()+CHALLENGE_TTL).toISOString()};
+  const audience=meta.audience||AUDIENCE;
+  challenges.set(challenge,{expiresAt:now()+CHALLENGE_TTL,...meta,audience});
+  return{challenge,audience,expiresAt:new Date(now()+CHALLENGE_TTL).toISOString()};
 }
 function establishSession(req,res,proof){
   cleanup();
@@ -110,7 +121,7 @@ function establishSession(req,res,proof){
   if(!record||record.expiresAt<=now())return{error:'identity_challenge_expired'};
   if(record.purpose&&record.purpose!=='session')return{error:'identity_challenge_mismatch'};
   challenges.delete(challenge);
-  const verified=verifyIdentityProof(proof,challenge);
+  const verified=verifyIdentityProof(proof,challenge,record.audience);
   if(verified.error)return verified;
   const token=encodeBase64Url(randomBytes(32));
   const session={keyId:verified.keyId,publicKey:verified.publicKey,algorithm:verified.algorithm||"ed25519",createdAt:now(),expiresAt:now()+SESSION_TTL,presenceUntil:now()+PRESENCE_LEASE_MS};
@@ -120,9 +131,9 @@ function establishSession(req,res,proof){
 }
 
 export function installQuanticIdentity(app){
-  app.post('/api/id/challenge',(_req,res)=>{
+  app.post('/api/id/challenge',(req,res)=>{
     res.set('Cache-Control','no-store');
-    res.json(issueChallenge({purpose:'session'}));
+    res.json(issueChallenge({purpose:'session',audience:audienceFor(req)}));
   });
   app.post('/api/id/session',(req,res)=>{
     res.set('Cache-Control','no-store');
@@ -138,7 +149,7 @@ export function installQuanticIdentity(app){
     res.set('Cache-Control','no-store');
     const session=sessionFromRequest(req,{requirePresence:false});
     if(!session)return res.status(401).json({error:'quantic_id_required'});
-    res.json(issueChallenge({purpose:'presence',keyId:session.keyId}));
+    res.json(issueChallenge({purpose:'presence',keyId:session.keyId,audience:audienceFor(req)}));
   });
   app.post('/api/id/presence',(req,res)=>{
     res.set('Cache-Control','no-store');
@@ -150,7 +161,7 @@ export function installQuanticIdentity(app){
     if(!record||record.expiresAt<=now())return res.status(401).json({error:'identity_challenge_expired'});
     if(record.purpose!=='presence'||record.keyId!==session.keyId)return res.status(401).json({error:'identity_challenge_mismatch'});
     challenges.delete(challenge);
-    const verified=verifyIdentityProof(req.body?.proof,challenge);
+    const verified=verifyIdentityProof(req.body?.proof,challenge,record.audience);
     if(verified.error)return res.status(401).json(verified);
     if(verified.keyId!==session.keyId||verified.publicKey!==session.publicKey)return res.status(401).json({error:'identity_mismatch'});
     session.presenceUntil=now()+PRESENCE_LEASE_MS;

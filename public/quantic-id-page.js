@@ -38,7 +38,8 @@ async function establishServerSession(){
   if(!challengeResponse.ok)throw new Error('identity_challenge_failed');
   const challenge=await challengeResponse.json();
   if(!window.QuanticID?.assert)throw new Error('identity_assertion_unavailable');
-  const proof=await window.QuanticID.assert({challenge:challenge.challenge,audience:challenge.audience});
+  // 90 s : la premiere fois, Identity Vault demande a la personne d'autoriser ce site.
+  const proof=await window.QuanticID.assert({challenge:challenge.challenge,audience:challenge.audience,timeoutMs:90000});
   const sessionResponse=await fetch('/api/id/session',{
     method:'POST',
     credentials:'same-origin',
@@ -58,6 +59,23 @@ async function check(){
     return;
   }
   const result=await window.QuanticID.probe();
+  if(!result.ok&&result.reason==='site_approval_required'){
+    setState('checking','Identity Vault actif','Autorisez quanticsillage.com dans la fenêtre d’Identity Vault…');
+    try{
+      const session=await establishServerSession();
+      setState('ready','Quantic ID actif','Session Sillage sécurisée · '+(result.label||session.keyId));
+      setApps(true);
+      const next=safeNext();
+      if(next)setTimeout(()=>location.replace(next),250);
+    }catch(error){
+      const msg=String(error?.message||'');
+      if(msg==='site_origin_not_allowed')setState('missing','Identity Vault à mettre à jour','Cette version d’Identity Vault ne connaît pas quanticsillage.com. Installez la dernière version.');
+      else if(msg==='quantic_site_authorization_denied')setState('inactive','Autorisation refusée','Vous avez refusé l’accès dans Identity Vault. Relancez la détection pour réessayer.');
+      else if(msg==='identity_locked')setState('inactive','Identité verrouillée','Déverrouillez Identity Vault, puis relancez la détection.');
+      else setState('missing','Session Quantic ID refusée','Identity Vault est actif, mais la preuve n’a pas pu être validée par Sillage.');
+    }
+    return;
+  }
   if(!result.ok){
     if(result.installed){
       setState('inactive','Identity Vault détecté, identité inactive','Ouvrez Quantic Identity Vault et activez votre identité, puis relancez la détection.');
