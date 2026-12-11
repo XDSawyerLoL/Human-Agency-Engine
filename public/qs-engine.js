@@ -274,7 +274,9 @@ void main(){
   }
   function aimants() {
     document.addEventListener("pointermove", e => {
-      const b = e.target.closest && e.target.closest(".qs-btn, .sm-btn, .qh-btn, .pricing-button, .q-button, .q-download-action, .qs-site-id, .qs-site-contact");
+      // Pas d'aimant dans l'en-tête : les boutons voisins se chevauchaient sous la souris.
+      const c = e.target.closest && e.target.closest(".qs-btn, .sm-btn, .qh-btn, .pricing-button, .q-button, .q-download-action");
+      const b = c && !c.closest("header, nav") ? c : null;
       document.querySelectorAll(".qs-magnet").forEach(x => { if (x !== b) { x.classList.remove("qs-magnet"); x.style.translate = ""; } });
       if (!b) return;
       const r = b.getBoundingClientRect();
@@ -307,7 +309,8 @@ void main(){
       tour(); rot = setInterval(tour, 3200);
       etat.vit = 1;
     };
-    const armer = () => { clearTimeout(minuteur); minuteur = setTimeout(ouvrir, 45000); };
+    // Pas d'écran de veille pendant que S.T.A.R.K. parle ou fait la visite
+    const armer = () => { clearTimeout(minuteur); minuteur = setTimeout(() => (doc.classList.contains("qs-stark-visite") || doc.classList.contains("qs-stark-parle")) ? armer() : ouvrir(), 45000); };
     ["pointermove", "keydown", "scroll", "touchstart", "wheel"].forEach(ev => addEventListener(ev, () => { if (ecran) fermer(); else armer(); }, { passive: true }));
     armer();
   }

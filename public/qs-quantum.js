@@ -116,6 +116,7 @@ void main(){vec2 d=gl_PointCoord-.5;float a=exp(-dot(d,d)*20.)*vB;gl_FragColor=v
     const m = document.getElementById("qsQuantumMeasure");
     if (m) { m.classList.remove("is-on"); void m.offsetWidth; m.classList.add("is-on"); }
   };
+  window.qsMesurer = mesurer; // utilisé par S.T.A.R.K.
   const hero = document.getElementById("genese");
   if (hero) hero.addEventListener("pointerdown", e => { if (!e.target.closest("a, button")) mesurer(); });
 

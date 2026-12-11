@@ -172,7 +172,8 @@ footer a:hover { color: var(--cy-neon) !important; }
 .qs-fx-curtain b { font: 700 12px var(--cy-mono); letter-spacing: .3em; color: var(--cy-neon); text-shadow: 0 0 12px var(--cy-neon); }
 .qs-fx-cursor, .qs-fx-cursor * { cursor: none !important; }
 .qs-fx-cursor input, .qs-fx-cursor textarea { cursor: text !important; }
-.qs-fx-dot, .qs-fx-ring { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; border-radius: 50%; }
+/* Au-dessus de tout, y compris l'en-tête collant (z-index 10030) : sinon la souris disparaît dans le menu */
+.qs-fx-dot, .qs-fx-ring { position: fixed; left: 0; top: 0; z-index: 2147483600; pointer-events: none; border-radius: 50%; }
 .qs-fx-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--cy-neon); box-shadow: 0 0 10px var(--cy-neon); }
 .qs-fx-ring {
   width: 34px; height: 34px; margin: -17px 0 0 -17px;
@@ -180,15 +181,17 @@ footer a:hover { color: var(--cy-neon) !important; }
   transition: width .25s, height .25s, margin .25s, border-color .25s, background .25s;
 }
 .qs-fx-ring.is-hot { width: 58px; height: 58px; margin: -29px 0 0 -29px; border-color: var(--cy-signal); background: rgba(255, 42, 61, .08); }
+/* Dans le menu : anneau discret pour ne pas recouvrir les liens voisins */
+.qs-fx-ring.is-hot.is-nav { width: 22px; height: 22px; margin: -11px 0 0 -11px; background: none; border-color: var(--cy-neon); }
 .qs-fx-wave {
-  position: fixed; z-index: 9998; pointer-events: none;
+  position: fixed; z-index: 2147483590; pointer-events: none;
   width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
   border: 2px solid var(--cy-neon); box-shadow: 0 0 18px var(--cy-neon), inset 0 0 10px var(--cy-neon);
   animation: qs-fx-wave .7s cubic-bezier(.22, 1, .36, 1) forwards;
 }
 @keyframes qs-fx-wave { to { transform: scale(14); opacity: 0; border-width: .5px; } }
 /* Glitch au survol des boutons */
-.sm-btn:hover, .qs-btn:hover, .qh-btn:hover, .qs-site-id:hover, .qs-site-contact:hover { animation: qs-fx-btn .35s steps(2) 1; }
+.sm-btn:hover, .qs-btn:hover, .qh-btn:hover { animation: qs-fx-btn .35s steps(2) 1; }
 @keyframes qs-fx-btn { 30% { transform: translate(-2px, 1px); filter: drop-shadow(3px 0 var(--cy-signal)) drop-shadow(-3px 0 var(--cy-neon)); } 60% { transform: translate(2px, -1px); } }
 @media (prefers-reduced-motion: reduce) { .qs-fx-curtain { display: none; } }
 

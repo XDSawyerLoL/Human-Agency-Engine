@@ -26,6 +26,8 @@
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
       e.preventDefault();
+      // Saut hyperespace de S.T.A.R.K. quand il est chargé (qs-stark.js), sinon rideau classique
+      if (typeof window.qsWarp === "function") { window.qsWarp(url.href, a.getAttribute("aria-label") || a.textContent); return; }
       rideau.classList.remove("is-done");
       rideau.classList.add("is-closing");
       setTimeout(() => rideau.classList.remove("is-closing"), 3000); // si la navigation n'aboutit pas
@@ -71,6 +73,7 @@
   requestAnimationFrame(suivre);
   document.addEventListener("pointerover", e => {
     anneau.classList.toggle("is-hot", !!e.target.closest("a, button, summary, [role=button], input, textarea, select"));
+    anneau.classList.toggle("is-nav", !!e.target.closest("header, nav, .qs-prodbar"));
   });
 
   /* Onde au clic */
