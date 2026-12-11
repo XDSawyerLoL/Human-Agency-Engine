@@ -14,8 +14,9 @@
   <link rel="stylesheet" href="/plans/pricing.css?v=20261013.2">
 <link rel="stylesheet" href="/site-nav.css?v=20261013.3">
 <link rel="stylesheet" href="/site-art-direction.css?v=20261013.2">
-  <link rel="stylesheet" href="/qs-cyber.css?v=20261211.6">
+  <link rel="stylesheet" href="/qs-cyber.css?v=20261211.7">
   <link rel="stylesheet" href="/qs-cyber-system.css?v=20261211.3">
+<link rel="stylesheet" href="/plans/plans-futur.css?v=20261211.3">
 </head>
 <body class="q-body q-premium">
 <div class="q-noise" aria-hidden="true"></div>
@@ -37,136 +38,152 @@
   </nav>
 </header>
 
-<main>
-  <section class="pricing-hero">
-    <div class="pricing-shell">
-      <span class="pricing-kicker">QUANTIC SILLAGE · BOULOGNE-BILLANCOURT · GRAND PARIS</span>
-      <h1>Nous déployons Quantic Sillage<br><span>dans votre entreprise.</span></h1>
-      <p class="pricing-lead">Nous préparons votre environnement, configurons les outils sélectionnés et accompagnons vos collaborateurs dans leur utilisation. Du cadrage à la mise en service, vous avancez avec un interlocuteur dédié au projet. Basés à Boulogne-Billancourt, aux portes de Paris, nous sommes au contact des entreprises de l'ouest parisien.</p>
-      <div class="pricing-hero-actions">
-        <a class="pricing-button pricing-primary-action" href="/contact/?offre=projet">Parler de mon projet <span aria-hidden="true">↗</span></a>
-        <a class="pricing-button pricing-secondary-action" href="#offres">Voir les offres <span aria-hidden="true">↓</span></a>
+<main class="qp">
+  <section class="qp-hero" aria-labelledby="qp-title">
+    <canvas id="qpNet" aria-hidden="true"></canvas>
+    <div class="qp-shell qp-hero-grid">
+      <div class="qp-hero-copy">
+        <span class="qp-kicker"><i></i>QS//OFFRES-PRO · ACCÈS ENTREPRISE · BOULOGNE-BILLANCOURT</span>
+        <h1 id="qp-title" class="qp-title">Branchez votre entreprise sur le <em>nouveau monde d'Internet.</em></h1>
+        <p class="qp-lead">Nous préparons votre environnement, configurons les outils retenus et accompagnons vos collaborateurs dans leur utilisation. Un interlocuteur dédié, du cadrage à la mise en service, aux portes de Paris.</p>
+        <div class="qp-actions">
+          <a class="qp-btn qp-btn-main" href="/contact/?offre=projet">Parler de mon projet <span aria-hidden="true">↗</span></a>
+          <a class="qp-btn" href="#offres">Voir les offres <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
-      <div class="pricing-benefit" aria-label="Les services proposés">
-        <span>Conseil &amp; cadrage</span>
-        <span>Installation &amp; configuration</span>
-        <span>Prise en main des équipes</span>
-        <span>Suivi professionnel</span>
+      <div class="qp-console" id="qpConsole" data-tier="business">
+        <div class="qp-console-head"><span>CONFIGURATEUR D'ACCÈS · FAITES GLISSER</span><span class="qp-live"><i></i>EN LIGNE</span></div>
+        <div class="qp-dock">
+          <div class="qp-dock-a">
+            <label class="qp-console-label" for="qpSize">Combien de personnes dans votre équipe ?</label>
+            <div class="qp-size"><output id="qpSizeOut" for="qpSize">8</output><span id="qpSizeUnit">utilisateurs</span></div>
+            <div class="qp-range">
+              <input type="range" id="qpSize" min="1" max="40" value="8" aria-describedby="qpTierName">
+              <div class="qp-range-marks" aria-hidden="true"><span style="--p:0">1</span><span style="--p:5.13">3</span><span style="--p:35.9">15</span><span style="--p:100">40+</span></div>
+            </div>
+          </div>
+          <div class="qp-dock-b">
+            <div class="qp-tiers" aria-hidden="true"><span data-t="pro">PRO</span><span data-t="business">BUSINESS</span><span data-t="enterprise">ENTERPRISE</span></div>
+            <div class="qp-readout">
+              <span class="qp-readout-label">Formule de référence</span>
+              <strong id="qpTierName">Business</strong>
+              <div class="qp-price"><small id="qpPriceFrom"></small><b id="qpPrice">990 €</b><span>HT / mois</span></div>
+              <p id="qpSetup">Déploiement initial : à partir de 3 900 € HT, selon le projet.</p>
+            </div>
+          </div>
+          <div class="qp-dock-c">
+            <a class="qp-btn qp-btn-main qp-btn-wide" id="qpCta" href="/contact/?offre=business">Parler de mon équipe <span aria-hidden="true">↗</span></a>
+            <p class="qp-fine">Tarifs de référence HT par organisation, soumis à devis. Chaque point de la constellation est un membre de votre équipe ; les échanges vont directement de l'un à l'autre.</p>
+          </div>
+        </div>
       </div>
     </div>
+    <div class="qp-ticker" aria-hidden="true"><div><span>CONSEIL &amp; CADRAGE</span><span>INSTALLATION &amp; CONFIGURATION</span><span>PRISE EN MAIN DES ÉQUIPES</span><span>SUIVI PROFESSIONNEL</span><span>CONSEIL &amp; CADRAGE</span><span>INSTALLATION &amp; CONFIGURATION</span><span>PRISE EN MAIN DES ÉQUIPES</span><span>SUIVI PROFESSIONNEL</span></div></div>
   </section>
 
-  <section class="pricing-method pricing-shell" id="accompagnement" aria-labelledby="method-title">
-    <div class="pricing-heading pricing-method-head">
-      <div>
-        <span class="pricing-kicker">NOTRE ACCOMPAGNEMENT</span>
+  <section class="qp-protocol" id="accompagnement" aria-labelledby="method-title">
+    <div class="qp-shell">
+      <header class="qp-head">
+        <span class="qp-kicker"><i></i>02 // PROTOCOLE D'ACCOMPAGNEMENT</span>
         <h2 id="method-title">Un projet cadré. Des étapes concrètes.</h2>
+        <p>Vous exposez votre besoin ; nous définissons les outils et l'accompagnement à prévoir avant de vous remettre une proposition.</p>
+      </header>
+      <div class="qp-track" id="qpTrack">
+        <div class="qp-rail" aria-hidden="true"><i id="qpRailFill"></i></div>
+        <article class="qp-step"><span class="qp-node" aria-hidden="true"></span><span class="qp-step-code">01 / CADRAGE</span><h3>Comprendre votre fonctionnement</h3><p>Vos équipes, vos outils actuels, vos contraintes et les usages prioritaires.</p></article>
+        <article class="qp-step"><span class="qp-node" aria-hidden="true"></span><span class="qp-step-code">02 / MISE EN PLACE</span><h3>Préparer votre environnement</h3><p>Sélection des composants Quantic adaptés, installation et paramétrage du périmètre convenu.</p></article>
+        <article class="qp-step"><span class="qp-node" aria-hidden="true"></span><span class="qp-step-code">03 / ADOPTION</span><h3>Accompagner les utilisateurs</h3><p>Présentation des outils, aide à la prise en main et documentation adaptée au projet.</p></article>
+        <article class="qp-step"><span class="qp-node" aria-hidden="true"></span><span class="qp-step-code">04 / SUIVI</span><h3>Faire évoluer les usages</h3><p>Échanges de suivi et assistance selon les modalités prévues dans votre contrat.</p></article>
       </div>
-      <p>Vous exposez votre besoin ; nous définissons les outils et l'accompagnement à prévoir avant de vous remettre une proposition.</p>
-    </div>
-    <div class="pricing-service-steps">
-      <article>
-        <span class="pricing-step-n">01 / CADRAGE</span>
-        <h3>Comprendre votre fonctionnement</h3>
-        <p>Vos équipes, vos outils actuels, vos contraintes et les usages prioritaires.</p>
-      </article>
-      <article>
-        <span class="pricing-step-n">02 / MISE EN PLACE</span>
-        <h3>Préparer votre environnement</h3>
-        <p>Sélection des composants Quantic adaptés, installation et paramétrage du périmètre convenu.</p>
-      </article>
-      <article>
-        <span class="pricing-step-n">03 / ADOPTION</span>
-        <h3>Accompagner les utilisateurs</h3>
-        <p>Présentation des outils, aide à la prise en main et documentation adaptée au projet.</p>
-      </article>
-      <article>
-        <span class="pricing-step-n">04 / SUIVI</span>
-        <h3>Faire évoluer les usages</h3>
-        <p>Échanges de suivi et assistance selon les modalités prévues dans votre contrat.</p>
-      </article>
     </div>
   </section>
 
-  <section class="pricing-section pricing-shell" id="offres" aria-labelledby="pricing-title">
-    <div class="pricing-heading">
-      <div>
-        <span class="pricing-kicker">NOS OFFRES</span>
+  <section class="qp-offers" id="offres" aria-labelledby="pricing-title">
+    <div class="qp-ghost" aria-hidden="true"><span>ACCÈS ENTREPRISE · ACCÈS ENTREPRISE · ACCÈS ENTREPRISE ·</span></div>
+    <div class="qp-shell">
+      <header class="qp-head">
+        <span class="qp-kicker"><i></i>03 // NOS OFFRES</span>
         <h2 id="pricing-title">L'accompagnement adapté à votre équipe.</h2>
+        <p>Tarifs de référence HT par organisation. Le devis précise les livrables, le calendrier et les modalités de suivi.</p>
+      </header>
+      <div class="qp-cards">
+        <article class="qp-card" data-tier="pro">
+          <div class="qp-card-top"><span class="qp-chip" aria-hidden="true"></span><span class="qp-card-id">QS-ACCÈS // 01</span></div>
+          <span class="qp-eyebrow">Indépendants · petites structures</span>
+          <h3>Pro</h3>
+          <p class="qp-summary">Pour mettre en place les outils retenus et démarrer avec un accompagnement dédié.</p>
+          <div class="qp-amount"><strong data-count="249">249</strong><span>€ HT / mois</span></div>
+          <p class="qp-cycle">Jusqu'à 3 utilisateurs · par organisation</p>
+          <ul class="qp-list">
+            <li>Entretien de cadrage des usages prioritaires</li>
+            <li>Aide à l'installation et à la configuration des outils choisis</li>
+            <li>Prise en main avec les utilisateurs concernés</li>
+            <li>Assistance et points de suivi selon le contrat</li>
+          </ul>
+          <p class="qp-note">Mise en service : <strong>à partir de 990 € HT</strong>, selon le projet.</p>
+          <a class="qp-btn qp-btn-wide" href="/contact/?offre=pro">Discuter de l'offre Pro <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="qp-card is-featured" data-tier="business">
+          <span class="qp-ribbon">Pour les équipes</span>
+          <div class="qp-card-top"><span class="qp-chip" aria-hidden="true"></span><span class="qp-card-id">QS-ACCÈS // 02</span></div>
+          <span class="qp-eyebrow">PME · organisations</span>
+          <h3>Business</h3>
+          <p class="qp-summary">Pour coordonner un déploiement en équipe et structurer l'utilisation des outils Quantic.</p>
+          <div class="qp-amount"><strong data-count="990">990</strong><span>€ HT / mois</span></div>
+          <p class="qp-cycle">Jusqu'à 15 utilisateurs · par organisation</p>
+          <ul class="qp-list">
+            <li>Analyse des besoins et plan de déploiement</li>
+            <li>Configuration de l'environnement pour l'équipe</li>
+            <li>Accompagnement des collaborateurs à la prise en main</li>
+            <li>Suivi et assistance organisés avec votre référent</li>
+          </ul>
+          <p class="qp-note">Déploiement initial : <strong>à partir de 3 900 € HT</strong>, selon le projet.</p>
+          <a class="qp-btn qp-btn-main qp-btn-wide" href="/contact/?offre=business">Parler de mon équipe <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="qp-card is-signal" data-tier="enterprise">
+          <div class="qp-card-top"><span class="qp-chip" aria-hidden="true"></span><span class="qp-card-id">QS-ACCÈS // 03</span></div>
+          <span class="qp-eyebrow">Quantic Enterprise</span>
+          <h3>Enterprise</h3>
+          <p class="qp-summary">Un projet à l'échelle de votre organisation, pour les besoins plus complexes.</p>
+          <div class="qp-amount"><small>À partir de</small><strong data-count="4900">4 900</strong><span>€ HT / mois</span></div>
+          <p class="qp-cycle">Frais de déploiement sur devis</p>
+          <ul class="qp-list">
+            <li>Cadrage approfondi</li>
+            <li>Intégrations étudiées avec vos équipes</li>
+            <li>Déploiement et formation adaptés</li>
+          </ul>
+          <p class="qp-note">Accompagnement sur mesure, défini avec vous avant tout engagement.</p>
+          <a class="qp-btn qp-btn-wide" href="/contact/?offre=enterprise">Présenter mon projet <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
-      <p>Tarifs de référence HT par organisation. Le devis précise les livrables, le calendrier et les modalités de suivi.</p>
+      <p class="qp-terms">Prix indicatifs HT, soumis à devis. Les prestations, les effectifs, les frais de mise en service, les conditions d'assistance et de résiliation sont précisés avant tout engagement.</p>
     </div>
-
-    <div class="pricing-grid">
-      <article class="pricing-card">
-        <span class="pricing-eyebrow">Indépendants · petites structures</span>
-        <h3>Pro</h3>
-        <p class="pricing-summary">Pour mettre en place les outils retenus et démarrer avec un accompagnement dédié.</p>
-        <div class="pricing-amount"><strong>249 €</strong><span>HT / mois</span></div>
-        <p class="pricing-cycle">Jusqu'à 3 utilisateurs · par organisation</p>
-        <a class="pricing-button" href="/contact/?offre=pro">Discuter de l'offre Pro <span aria-hidden="true">↗</span></a>
-        <div class="pricing-divider"></div>
-        <span class="pricing-includes">Votre programme d'accompagnement</span>
-        <ul class="pricing-features">
-          <li>Entretien de cadrage des usages prioritaires</li>
-          <li>Aide à l'installation et à la configuration des outils choisis</li>
-          <li>Prise en main avec les utilisateurs concernés</li>
-          <li>Assistance et points de suivi selon le contrat</li>
-        </ul>
-        <p class="pricing-offer-note">Mise en service : <strong>à partir de 990 € HT</strong>, selon le projet.</p>
-      </article>
-
-      <article class="pricing-card featured">
-        <span class="pricing-ribbon">Pour les équipes</span>
-        <span class="pricing-eyebrow">PME · organisations</span>
-        <h3>Business</h3>
-        <p class="pricing-summary">Pour coordonner un déploiement en équipe et structurer l'utilisation des outils Quantic.</p>
-        <div class="pricing-amount"><strong>990 €</strong><span>HT / mois</span></div>
-        <p class="pricing-cycle">Jusqu'à 15 utilisateurs · par organisation</p>
-        <a class="pricing-button" href="/contact/?offre=business">Parler de mon équipe <span aria-hidden="true">↗</span></a>
-        <div class="pricing-divider"></div>
-        <span class="pricing-includes">Votre programme d'accompagnement</span>
-        <ul class="pricing-features">
-          <li>Analyse des besoins et plan de déploiement</li>
-          <li>Configuration de l'environnement pour l'équipe</li>
-          <li>Accompagnement des collaborateurs à la prise en main</li>
-          <li>Suivi et assistance organisés avec votre référent</li>
-        </ul>
-        <p class="pricing-offer-note">Déploiement initial : <strong>à partir de 3 900 € HT</strong>, selon le projet.</p>
-      </article>
-    </div>
-
-    <div class="pricing-enterprise">
-      <div>
-        <span class="pricing-kicker">QUANTIC ENTERPRISE</span>
-        <h3>Un projet à l'échelle de votre organisation.</h3>
-        <p>Accompagnement sur mesure pour les besoins plus complexes : cadrage approfondi, intégrations étudiées avec vos équipes, déploiement et formation adaptés.</p>
-        <p class="pricing-enterprise-rate">À partir de <strong>4 900 € HT / mois</strong> · frais de déploiement sur devis</p>
-      </div>
-      <a class="pricing-button" href="/contact/?offre=enterprise">Présenter mon projet <span aria-hidden="true">↗</span></a>
-    </div>
-
-    <p class="pricing-terms">Prix indicatifs HT, soumis à devis. Les prestations, les effectifs, les frais de mise en service, les conditions d'assistance et de résiliation sont précisés avant tout engagement.</p>
   </section>
 
-  <section class="pricing-cta-final" aria-labelledby="contact-title">
-    <div class="pricing-shell pricing-cta-content">
+  <section class="qp-transmit" aria-labelledby="contact-title">
+    <div class="qp-shell qp-transmit-grid">
       <div>
-        <span class="pricing-kicker">ÉCHANGEONS SUR VOTRE PROJET</span>
-        <h2 id="contact-title">Expliquez-nous votre besoin.<br><span>Nous construirons une proposition adaptée.</span></h2>
+        <span class="qp-kicker"><i></i>04 // TRANSMISSION</span>
+        <h2 id="contact-title">Expliquez-nous votre besoin. <span>Nous construirons une proposition adaptée.</span></h2>
         <p>Indiquez la taille de votre équipe, les applications concernées et votre objectif. Nous pourrons définir ensemble le périmètre de mise en place et d'accompagnement.</p>
+        <a class="qp-btn qp-btn-main" id="qpCta2" href="/contact/?offre=proposition">Demander une proposition <span aria-hidden="true">↗</span></a>
       </div>
-      <a class="pricing-button pricing-primary-action" href="/contact/?offre=proposition">Demander une proposition <span aria-hidden="true">↗</span></a>
+      <div class="qp-term" aria-label="Récapitulatif de votre sélection">
+        <div class="qp-term-head"><i></i><i></i><i></i><span>brouillon-de-demande.qs</span></div>
+        <pre id="qpTerm"></pre>
+      </div>
     </div>
   </section>
 
-  <section class="pricing-free pricing-shell">
-    <div>
-      <span class="pricing-kicker">ACCÈS INDIVIDUEL</span>
-      <h2>Vous découvrez Quantic à titre personnel ?</h2>
-      <p>Retrouvez les outils accessibles au public et explorez l'écosystème à votre rythme.</p>
+  <section class="qp-free">
+    <div class="qp-shell qp-free-row">
+      <div>
+        <span class="qp-kicker"><i></i>ACCÈS INDIVIDUEL</span>
+        <h2>Vous découvrez Quantic à titre personnel ?</h2>
+        <p>Retrouvez les outils accessibles au public et explorez l'écosystème à votre rythme.</p>
+      </div>
+      <a class="qp-btn" href="/downloads/">Découvrir les produits gratuits <span aria-hidden="true">→</span></a>
     </div>
-    <a href="/downloads/">Découvrir les produits gratuits <span aria-hidden="true">→</span></a>
   </section>
 </main>
 
@@ -178,6 +195,8 @@
 </footer>
 <script src="/quantic.js?v=2.0" defer></script>
 <script src="/site-nav.js?v=20261209.1" defer></script>
-  <script src="/qs-fx.js?v=20261211.4" defer></script>
+  <script src="/plans/plans-futur.js?v=20261211.6" defer></script>
+<script src="/qs-fx.js?v=20261211.5" defer></script>
+<script src="/qs-engine.js?v=20261211.2" defer></script>
 </body>
 </html>

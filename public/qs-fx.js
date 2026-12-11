@@ -3,6 +3,11 @@
 (() => {
   "use strict";
   if (window.__qsFx) return; window.__qsFx = true;
+  // Applications Next.js (Quantic Mail) : ne rien toucher avant la fin de l'hydratation.
+  const appNext = !!document.getElementById("__next") || "__next_f" in window;
+  if (appNext && document.readyState !== "complete") { addEventListener("load", () => setTimeout(lancer, 1200)); return; }
+  lancer();
+  function lancer() {
   const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const tactile = matchMedia("(pointer: coarse)").matches;
   const doc = document.documentElement;
@@ -44,7 +49,7 @@
     };
     requestAnimationFrame(pas);
   };
-  if (!document.body.classList.contains("qs-home") && "IntersectionObserver" in window) {
+  if (!document.body.classList.contains("qs-home") && !appNext && "IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { dechiffrer(e.target, 750); io.unobserve(e.target); } }), { threshold: 0.5 });
     document.querySelectorAll("main h1, main h2, h1, section h2").forEach(h => io.observe(h));
   }
@@ -76,4 +81,5 @@
     document.body.appendChild(o);
     setTimeout(() => o.remove(), 700);
   });
+  }
 })();

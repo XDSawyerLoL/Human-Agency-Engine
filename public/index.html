@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/home-2026.css?v=20261211.7">
-  <link rel="stylesheet" href="/qs-cyber.css?v=20261211.6">
+  <link rel="stylesheet" href="/home-2026.css?v=20261211.8">
+  <link rel="stylesheet" href="/qs-cyber.css?v=20261211.7">
 </head>
 <body class="qs-home">
   <!-- Intro choc : une fois par session, cliquer ou appuyer sur une touche pour passer -->
@@ -75,12 +75,14 @@
   <main>
     <!-- 01 // HERO MONOLITHIQUE + CANVAS OPTIQUE INTERACTIF -->
     <section class="qs-hero" id="genese">
-      <div class="qs-prism-stage" aria-hidden="true">
-        <div class="qs-prism" id="qsPrism">
-          <i class="qs-prism-layer qs-prism-main"></i>
-          <i class="qs-prism-layer qs-prism-red"></i>
-          <i class="qs-prism-layer qs-prism-cyan"></i>
+      <div class="qs-quantum-stage">
+        <canvas id="qsQuantum" aria-hidden="true"></canvas>
+        <div class="qs-quantum-hud" aria-hidden="true">
+          <span>QS-CORE // ÉTAT</span>
+          <b id="qsQuantumState">|1s⟩ → |2p⟩</b>
+          <small>Cliquez pour observer : l'état s'effondre</small>
         </div>
+        <div class="qs-quantum-measure" id="qsQuantumMeasure" aria-hidden="true">MESURE</div>
       </div>
       <div class="qs-hero-media" aria-hidden="true"></div>
       <canvas id="qsCanvas" aria-hidden="true"></canvas>
@@ -827,7 +829,9 @@
       });
     })();
   </script>
+  <script src="/qs-quantum.js?v=20261211.2" defer></script>
   <script src="/qs-futur.js?v=20261211.2" defer></script>
-  <script src="/qs-fx.js?v=20261211.4" defer></script>
+  <script src="/qs-fx.js?v=20261211.5" defer></script>
+<script src="/qs-engine.js?v=20261211.2" defer></script>
 </body>
 </html>

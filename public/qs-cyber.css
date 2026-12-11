@@ -225,3 +225,88 @@ footer a:hover { color: var(--cy-neon) !important; }
 .qs-live-strip-team[data-s="live"] .dot { background: var(--cy-signal); box-shadow: 0 0 10px var(--cy-signal); animation: qs-beam 1s ease-in-out infinite; }
 .qs-live-strip-team[data-s="closed"] .dot { background: #ffb547; }
 @keyframes qs-beam { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+
+/* =====================================================================
+   MOTEUR VISUEL (qs-engine.js)
+   ===================================================================== */
+/* Le fond WebGL passe derrière tout : la page devient transparente */
+html.qs-engine:root body, html.qs-engine:root body[class][class][class] { background: transparent !important; }
+html.qs-engine.qs-nogl:root body[class][class][class], html.qs-engine.qs-nogl:root body { background: var(--cy-void) !important; }
+.qs-gl { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; display: block; }
+/* Sur l'accueil, les sections laissent voir le fond */
+html.qs-engine body.qs-home .qs-section, html.qs-engine body.qs-home .qs-section-alt, html.qs-engine body.qs-home .qs-live { background: rgba(3, 5, 12, .5) !important; }
+html.qs-engine body.qs-home .qs-hero { background: transparent !important; }
+
+/* HUD */
+.qs-hud { position: fixed; inset: 0; z-index: 9980; pointer-events: none; font: 10px var(--cy-mono); letter-spacing: .14em; color: var(--cy-ink-3); }
+.qs-hud-c { position: absolute; width: 22px; height: 22px; border: 1px solid rgba(33, 215, 255, .55); }
+.qs-hud-c.tl { left: 8px; top: 8px; border-right: 0; border-bottom: 0; }
+.qs-hud-c.tr { right: 8px; top: 8px; border-left: 0; border-bottom: 0; }
+.qs-hud-c.bl { left: 8px; bottom: 8px; border-right: 0; border-top: 0; }
+.qs-hud-c.br { right: 8px; bottom: 8px; border-left: 0; border-top: 0; }
+.qs-hud-prog { position: absolute; left: 3px; top: 40px; bottom: 40px; width: 2px; background: rgba(33, 215, 255, .1); }
+.qs-hud-prog i { display: block; height: 100%; background: linear-gradient(180deg, var(--cy-neon), var(--cy-signal)); transform-origin: top; transform: scaleY(0); box-shadow: 0 0 10px var(--cy-neon); }
+.qs-hud-bl, .qs-hud-br { position: absolute; bottom: 14px; display: grid; gap: 3px; text-transform: uppercase; }
+.qs-hud-bl { left: 38px; }
+.qs-hud-br { right: 38px; text-align: right; justify-items: end; }
+.qs-hud b { color: var(--cy-ink); }
+.qs-hud em { font-style: normal; color: var(--cy-neon); }
+.qs-hud em.ok { color: #7dffcf; }
+.qs-hud-q[data-s="live"] { color: var(--cy-signal); }
+.qs-hud-q[data-s="closed"] { color: #ffb547; }
+.qs-hud-btns { display: flex; gap: 6px; margin-top: 4px; }
+.qs-hud-btns button {
+  pointer-events: auto; cursor: pointer;
+  font: 700 9.5px var(--cy-mono); letter-spacing: .14em; color: var(--cy-neon);
+  background: rgba(3, 5, 12, .85); border: 1px solid rgba(33, 215, 255, .45); padding: 5px 8px;
+}
+.qs-hud-btns button:hover { background: var(--cy-neon); color: #02040a; }
+@media (max-width: 900px) { .qs-hud-bl, .qs-hud-br span, .qs-hud-c { display: none; } .qs-hud-br { bottom: 10px; right: 12px; } }
+
+/* Cartes holographiques */
+.qs-holo { transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s; transform-style: preserve-3d; will-change: transform; }
+.qs-sheen {
+  position: absolute; inset: 0; pointer-events: none; z-index: 3; opacity: 0; transition: opacity .3s;
+  background:
+    radial-gradient(420px circle at var(--hx, 50%) var(--hy, 50%), rgba(33, 215, 255, .22), transparent 45%),
+    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .07) 45%, rgba(255, 42, 61, .08) 52%, transparent 62%);
+  mix-blend-mode: screen;
+}
+.qs-holo:hover .qs-sheen { opacity: 1; }
+.qs-magnet { transition: translate .15s ease-out; }
+
+/* Déformation au défilement */
+.qs-skew { transform-origin: 50% 50%; transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+
+/* Déchirure dimensionnelle à l'apparition d'une section */
+.qs-tear { animation: qs-tear .6s steps(1) 1; }
+@keyframes qs-tear {
+  0% { clip-path: inset(0 0 72% 0); transform: translateX(-14px); filter: hue-rotate(80deg) saturate(2); }
+  15% { clip-path: inset(30% 0 40% 0); transform: translateX(18px); }
+  30% { clip-path: inset(62% 0 8% 0); transform: translateX(-8px); filter: none; }
+  45% { clip-path: inset(10% 0 60% 0); transform: translateX(5px); }
+  60%, 100% { clip-path: none; transform: none; filter: none; }
+}
+
+/* Mode rayons X (touche Q) */
+html.qs-xray body * { outline: 1px solid rgba(255, 42, 61, .28) !important; outline-offset: -1px; }
+html.qs-xray body *:not(.qs-gl):not(.qs-hud):not(.qs-hud *) { background-color: transparent !important; background-image: none !important; box-shadow: none !important; }
+html.qs-xray body img, html.qs-xray body video { filter: grayscale(1) contrast(1.6) brightness(.8) sepia(1) hue-rotate(-50deg) saturate(4); opacity: .6; }
+html.qs-xray body :is(h1, h2, h3, p, li, a, span, strong) { color: #ff8a95 !important; text-shadow: 0 0 8px rgba(255, 42, 61, .7) !important; -webkit-text-fill-color: #ff8a95 !important; }
+
+/* Écran de veille */
+.qs-idle {
+  position: fixed; inset: 0; z-index: 9996; display: grid; place-items: center; align-content: center; gap: 26px;
+  background: radial-gradient(circle at 50% 45%, rgba(33, 215, 255, .12), rgba(0, 0, 0, .9) 60%);
+  backdrop-filter: blur(6px);
+  animation: qs-idle-in 1.2s ease both; text-align: center;
+}
+.qs-idle.is-out { animation: qs-idle-out .5s ease both; }
+@keyframes qs-idle-in { from { opacity: 0; } }
+@keyframes qs-idle-out { to { opacity: 0; } }
+.qs-idle img { filter: drop-shadow(0 0 40px rgba(33, 215, 255, .9)); animation: qs-idle-float 6s ease-in-out infinite; }
+@keyframes qs-idle-float { 50% { transform: translateY(-14px) rotate(4deg); } }
+.qs-idle p { font: 800 clamp(26px, 5vw, 64px)/1.05 Inter, system-ui, sans-serif; letter-spacing: -.03em; color: #fff; text-transform: uppercase; max-width: 16ch; text-shadow: -3px 0 rgba(255, 42, 61, .7), 3px 0 rgba(33, 215, 255, .7); }
+.qs-idle p.in { animation: qs-idle-txt 3.2s ease both; }
+@keyframes qs-idle-txt { 0% { opacity: 0; letter-spacing: .3em; filter: blur(10px); } 15%, 80% { opacity: 1; letter-spacing: -.03em; filter: none; } 100% { opacity: 0; filter: blur(6px); } }
+.qs-idle small { font: 10px var(--cy-mono); letter-spacing: .3em; color: var(--cy-neon); text-transform: uppercase; }
