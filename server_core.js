@@ -52,7 +52,25 @@ const RESEARCH_DEADLINE_MS = 9_000;
 
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
-app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net", "https://unpkg.com"],
+      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+      fontSrc: ["'self'", "data:", "https://fonts.gstatic.com"],
+      imgSrc: ["'self'", "data:", "blob:", "https:"],
+      mediaSrc: ["'self'", "data:", "blob:"],
+      connectSrc: ["'self'", "https://quanticsillage.com", "https://mediumorchid-badger-314305.hostingersite.com", "https:"],
+      objectSrc: ["'none'"],
+      baseUri: ["'self'"],
+      frameAncestors: ["'self'"],
+      formAction: ["'self'", "https://buy.stripe.com"],
+      upgradeInsecureRequests: [],
+    },
+  },
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
+}));
 app.use(compression());
 installEmbeddedQuanticRelay(app);
 installQuanticPulse(app);
@@ -66,6 +84,8 @@ app.use(express.static(path.join(__dirname, 'public'), {
   maxAge: 0,
   etag: true,
   setHeaders(res, filePath) {
+    // Voix de S.T.A.R.K. : nom de fichier = empreinte du texte et de la voix, contenu jamais modifié
+    if (/[\\/]stark-voix[\\/][0-9a-f]{12}\.mp3$/i.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
     if (/\.(?:html|css|js)$/i.test(filePath)) {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
       res.setHeader('Pragma', 'no-cache');

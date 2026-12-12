@@ -3,7 +3,8 @@
    - Commandes à la voix (reconnaissance vocale du navigateur) ou au clavier.
    - Carte du nouveau monde (Ctrl+K), saut hyperespace entre les pages, navigation au survol.
    S.T.A.R.K. est un guide programmé, pas une IA : ses textes reprennent ceux du site.
-   Le site ne reçoit ni n'enregistre la voix : synthèse et reconnaissance vocales sont celles du navigateur. */
+   Voix : phrases pré-enregistrées en local (Qwen3-TTS, Apache 2.0). Écoute : reconnaissance vocale du navigateur.
+   Le site ne reçoit ni n'enregistre la voix du visiteur. */
 (() => {
   "use strict";
   if (window.__qsStark) return; window.__qsStark = true;
@@ -18,7 +19,6 @@
     const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const tactile = matchMedia("(pointer: coarse)").matches;
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
     const CLE = "qs-stark";
     const local = {
       get: k => { try { return localStorage.getItem(k); } catch { return null; } },
@@ -69,9 +69,13 @@
     const qgTexte = () => {
       const g = id => texteDe(document.getElementById(id));
       const pr = g("qsLivePresents"), va = g("qsLiveValides");
-      let t = "Voici notre siège, en direct. Quantic Sillage, c'est un fondateur et onze agents IA, déclarés comme tels.";
-      if (/^\d+$/.test(pr) && /^\d+$/.test(va)) t += ` En ce moment : ${pr} ${+pr > 1 ? "agents" : "agent"} au bureau, ${va} ${+va > 1 ? "livrables validés" : "livrable validé"} aujourd'hui.`;
-      return t + " Le contenu du travail, lui, reste privé.";
+      const t = ["Voici notre siège, en direct. Quantic Sillage, c'est un fondateur et onze agents IA, déclarés comme tels."];
+      if (/^\d+$/.test(pr) && /^\d+$/.test(va)) {
+        t.push(+pr === 0 ? "En ce moment, aucun agent n'est au bureau." : +pr === 1 ? "En ce moment, un agent est au bureau." : `En ce moment, ${pr} agents sont au bureau.`);
+        t.push(+va === 0 ? "Aucun livrable n'a encore été validé aujourd'hui." : +va === 1 ? "Aujourd'hui, un livrable a été validé." : `Aujourd'hui, ${va} livrables ont été validés.`);
+      }
+      t.push("Le contenu du travail, lui, reste privé.");
+      return t;
     };
     const simulerEquipe = async encore => {
       const r = document.getElementById("qpSize");
@@ -151,25 +155,28 @@
     let voile = null;
 
     let frappe = 0;
-    const afficher = texte => {
+    const afficher = (texte, dureeMs) => {
       clearInterval(frappe);
-      if (calme) { sub.textContent = texte; return; }
+      if (calme || !texte) { sub.textContent = texte || ""; return; }
+      // Sans durée connue : frappe rapide. Avec une voix enregistrée : le texte avance au rythme de la voix.
+      const pas = dureeMs ? texte.length * 40 / dureeMs : 2;
       let i = 0; sub.textContent = "";
-      frappe = setInterval(() => { i += 2; sub.textContent = texte.slice(0, i); if (i >= texte.length) clearInterval(frappe); }, 16);
+      frappe = setInterval(() => { i += pas; sub.textContent = texte.slice(0, Math.ceil(i)); if (i >= texte.length) clearInterval(frappe); }, dureeMs ? 40 : 16);
     };
     let entenduT = 0;
     const entendu = t => { heard.textContent = t; clearTimeout(entenduT); entenduT = setTimeout(() => { heard.textContent = ""; }, 6000); };
     // Messages d'état (micro, réglages) : sur la ligne du bas si S.T.A.R.K. parle ou fait la visite, pour ne pas couper le sous-titre.
     const signaler = t => (doc.classList.contains("qs-stark-parle") || (etat.visite >= 0 && !etat.pause)) ? entendu(t) : afficher(t);
     const niveau = v => orbe.style.setProperty("--lvl", v.toFixed(2));
-    setInterval(() => { if (doc.classList.contains("qs-stark-parle")) niveau(0.15 + Math.random() * 0.75); }, 110);
+    let volumeDe = () => -1;
+    setInterval(() => { if (!doc.classList.contains("qs-stark-parle")) return; const v = volumeDe(); niveau(v >= 0 ? v : 0.15 + Math.random() * 0.75); }, 60);
 
     let localOK = false;
     const noteMaj = () => {
       const t = "Votre voix n'est jamais envoyée à Quantic Sillage. " + (SR
         ? (localOK ? "L'écoute est traitée sur votre appareil." : "Selon le navigateur, la reconnaissance vocale peut être assurée par son éditeur (Google pour Chrome, Microsoft pour Edge).")
         : "Ce navigateur ne propose pas la reconnaissance vocale : écrivez vos demandes, S.T.A.R.K. répond à la voix.")
-        + " Le navigateur exige un premier geste pour activer le son et le micro.";
+        + " La voix de S.T.A.R.K. est une voix de synthèse, enregistrée à l'avance. Le navigateur exige un premier geste pour activer le son et le micro.";
       dock.querySelectorAll(".qs-stark-note").forEach(n => { n.textContent = t; });
     };
     noteMaj();
@@ -199,68 +206,116 @@
     }
 
     /* ------------------------------------------------------------ Parole */
-    let voix = null;
-    const choisirVoix = () => {
-      if (!synth) return;
-      const vs = synth.getVoices().filter(v => /^fr/i.test(v.lang));
-      const fr = vs.filter(v => /fr[-_]fr/i.test(v.lang));
-      for (const r of [/(henri|remy|rémy).*(online|natural)/i, /(online|natural)/i, /google/i, /paul/i, /henri/i, /thomas/i]) {
-        const v = fr.find(x => r.test(x.name)); if (v) { voix = v; return; }
+    /* Voix enregistrée : chaque phrase est un fichier audio pré-généré en local (Qwen3-TTS, Apache 2.0),
+       chargé à l'avance : pas d'attente, pas de voix robot. Une phrase sans enregistrement s'affiche en sous-titres. */
+    const VOIX_URL = "/stark-voix/";
+    const cleTexte = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "");
+    let catalogue = null;
+    const chargement = fetch(VOIX_URL + "index.json?v=20261212.3").then(r => (r.ok ? r.json() : null)).then(j => { catalogue = (j && j.phrases) || {}; }).catch(() => { catalogue = {}; });
+    const decouper = t => (String(t).replace(/S\.T\.A\.R\.K\./g, "S§T§A§R§K§").match(/[^.!?…]+[.!?…]+["»)]*\s*|[^.!?…]+$/g) || [String(t)]).map(s => s.replace(/§/g, "."));
+    function enregistrements(parties) {
+      if (!catalogue) return null;
+      const liste = [];
+      for (const p of parties) {
+        const e = catalogue[cleTexte(p)];
+        if (e) { liste.push(e); continue; }
+        for (const ph of decouper(p)) {
+          if (!cleTexte(ph)) continue;
+          const f = catalogue[cleTexte(ph)];
+          if (!f) return null;
+          liste.push(f);
+        }
       }
-      voix = fr[0] || vs[0] || null;
+      return liste;
+    }
+    const caches = new Map();
+    function precharger(texte) {
+      if (!catalogue || !texte) return;
+      const l = enregistrements(Array.isArray(texte) ? texte : [texte]);
+      (l || []).forEach(e => {
+        if (caches.has(e.f) || caches.size > 24) return;
+        const a = new Audio(); a.preload = "auto"; a.src = VOIX_URL + e.f; caches.set(e.f, a);
+      });
+    }
+    const lecteur = new Audio(); lecteur.preload = "auto";
+    // L'orbe suit le volume réel de la phrase : enveloppe pré-calculée (25 valeurs par seconde, 0-z), sans Web Audio
+    let enveloppe = "";
+    volumeDe = () => {
+      if (lecteur.paused || !enveloppe) return -1;
+      const c = enveloppe[Math.floor(lecteur.currentTime * 25)];
+      return c ? parseInt(c, 36) / 35 : 0;
     };
-    if (synth) { choisirVoix(); if (synth.addEventListener) synth.addEventListener("voiceschanged", choisirVoix); else synth.onvoiceschanged = choisirVoix; }
-    const PRON = [[/S\.T\.A\.R\.K\./g, "Stark"], [/Quantic ID/g, "Quantic aï-di"], [/\bIA\b/g, "I.A."], [/\bHT\b/g, "hors taxes"], [/\s?€/g, " euros"],
-      [/GEKKO/g, "Gekko"], [/SOCIAL/g, "Social"], [/\bQG\b/g, "Q.G."], [/\bUSB\b/g, "U.S.B."], [/[«»]/g, ""]];
-    const prononcer = t => PRON.reduce((s, [r, v]) => s.replace(r, v), t);
-    let parole = 0, sonBloque = false;
-    const bloquerSon = () => {
+    let parole = 0, sonBloque = false, finEnCours = null, sansVoix = null, aRelancer = null;
+    const bloquerSon = relance => {
+      aRelancer = relance || null;
       if (sonBloque) return; sonBloque = true;
       entendu("Son bloqué par le navigateur : touchez une touche ou cliquez pour l'activer.");
     };
-    const debloquerSon = () => { if (sonBloque) { sonBloque = false; heard.textContent = ""; } };
+    // Premier geste du visiteur : le navigateur autorise le son, la phrase en cours repart
+    const debloquerSon = () => {
+      if (!sonBloque) return;
+      sonBloque = false; heard.textContent = "";
+      const r = aRelancer; aRelancer = null; if (r) r();
+    };
     addEventListener("pointerdown", debloquerSon, true);
     addEventListener("keydown", debloquerSon, true);
 
-    function dire(texte) {
+    async function dire(texte) {
       const id = ++parole;
-      afficher(texte);
-      const duree = Math.max(2000, texte.length * 58);
-      if (!prefs.voix || !synth || sonBloque) return attendre(duree).then(() => id === parole);
-      try { synth.cancel(); synth.resume(); } catch { /* rien */ }
+      if (finEnCours) finEnCours(false);
+      const parties = (Array.isArray(texte) ? texte : [texte]).filter(Boolean);
+      const plein = parties.join(" ");
+      if (catalogue === null) await Promise.race([chargement, attendre(1500)]);
+      if (id !== parole) return false;
+      const liste = enregistrements(parties);
+      const total = liste ? liste.reduce((n, e) => n + (e.d || 0) * 1000 + 90, 0) : 0;
+      const duree = total || Math.max(2000, plein.length * 58);
+      afficher(plein, total ? total * 0.92 : 0);
+      if (!liste) console.debug("S.T.A.R.K. : phrase sans enregistrement →", plein);
+      if (!prefs.voix || !liste) return attendre(duree).then(() => id === parole);
       return new Promise(res => {
-        const morceaux = (prononcer(texte).match(/[^.!?…;:]+[.!?…;:]*\s*/g) || [texte]).map(s => s.trim()).filter(Boolean);
-        let k = 0, parti = false, fini = false;
+        let k = 0, fini = false, secours = 0;
         const finir = ok => {
-          if (fini) return; fini = true;
+          if (fini) return; fini = true; finEnCours = null; sansVoix = null; aRelancer = null; clearTimeout(secours);
+          lecteur.onended = lecteur.onerror = null; enveloppe = "";
           doc.classList.remove("qs-stark-parle"); niveau(0); majUI();
           res(ok && id === parole);
         };
+        finEnCours = finir;
+        // Voix coupée pendant la phrase : le temps restant passe en sous-titres (la visite continue)
+        sansVoix = () => {
+          const reste = isFinite(lecteur.duration) ? Math.max(0, lecteur.duration - lecteur.currentTime) * 1000 : 1500;
+          lecteur.pause(); lecteur.onended = null; attendre(reste + 300).then(() => finir(true));
+        };
+        const lancer = () => {
+          if (fini || id !== parole) return;
+          const p = lecteur.play();
+          if (!p || !p.then) return;
+          p.then(() => { clearTimeout(secours); if (fini) return; doc.classList.add("qs-stark-parle"); majUI(); }).catch(err => {
+            if (fini || id !== parole || !err) return;
+            if (err.name === "NotAllowedError") {
+              // Son interdit tant que le visiteur n'a pas touché la page : sous-titres, et la voix repart au premier geste
+              bloquerSon(lancer);
+              clearTimeout(secours); secours = setTimeout(() => finir(true), duree + 1500);
+            } else if (err.name !== "AbortError") attendre(1200).then(suivant);
+          });
+        };
         const suivant = () => {
+          if (fini) return;
           if (id !== parole) return finir(false);
-          if (k >= morceaux.length) return finir(true);
-          if (!prefs.voix) return attendre(duree * 0.5).then(() => finir(true)); // voix coupée en cours de route
-          const u = new SpeechSynthesisUtterance(morceaux[k++]);
-          u.lang = "fr-FR"; if (voix) u.voice = voix;
-          u.rate = 1.04; u.pitch = 0.9;
-          u.onstart = () => { parti = true; if (sonBloque) debloquerSon(); doc.classList.add("qs-stark-parle"); majUI(); };
-          u.onend = suivant;
-          u.onerror = ev => {
-            // Voix coupée pendant la phrase : on continue en sous-titres (la visite ne s'arrête pas)
-            if ((ev.error === "interrupted" || ev.error === "canceled") && !prefs.voix && id === parole) return attendre(duree * 0.6).then(() => finir(true));
-            if (ev.error === "interrupted" || ev.error === "canceled") return finir(false);
-            if (ev.error === "not-allowed") bloquerSon();
-            attendre(parti ? 250 : duree).then(() => finir(true));
-          };
-          synth.speak(u);
+          if (k >= liste.length) return finir(true);
+          const e = liste[k++];
+          enveloppe = e.e || "";
+          lecteur.onended = () => setTimeout(suivant, 90);
+          lecteur.onerror = () => attendre(1200).then(suivant);
+          lecteur.src = VOIX_URL + e.f;
+          lancer();
         };
         suivant();
-        // Garde-fous : voix qui ne démarre jamais, ou fin jamais signalée par le navigateur
-        setTimeout(() => { if (!parti && !fini && id === parole) { bloquerSon(); setTimeout(() => finir(true), Math.max(0, duree - 4000)); } }, 4000);
-        setTimeout(() => finir(true), duree * 2.5 + 6000);
+        setTimeout(() => finir(true), duree * 2 + 8000); // garde-fou
       });
     }
-    function taire() { parole++; try { synth && synth.cancel(); } catch { /* rien */ } doc.classList.remove("qs-stark-parle"); niveau(0); }
+    function taire() { parole++; try { lecteur.pause(); } catch { /* rien */ } if (finEnCours) finEnCours(false); doc.classList.remove("qs-stark-parle"); niveau(0); }
 
     /* ------------------------------------------------------------ Écoute */
     let rec = null, echecs = [];
@@ -330,14 +385,15 @@
       if (d) return emmener(d);
       if (/\b(visite|visiter|guide|tour|recommence)\b/.test(n)) return demarrerVisite(/\b(recommence|debut|zero)\b/.test(n) || etat.visite < 0 ? 0 : etat.visite);
       if (/\b(reprend|reprends|reprendre|continue|continuer|suivant|suivante|suite|ensuite|vas y)\b/.test(n)) return etat.visite >= 0 ? (etat.pause ? reprendre() : etapeSuivante()) : defiler(1);
-      dire(`Je n'ai pas compris « ${propre(brut).slice(0, 60)} ». Dites « aide » pour la liste des commandes.`);
+      entendu(`« ${propre(brut).slice(0, 60)} »`);
+      dire("Je n'ai pas compris. Dites « aide » pour la liste des commandes.");
     }
     const aide = () => dire("Dites « visite » pour la visite guidée, « pause » ou « continue », « descends » ou « remonte », « lis la page », « carte » pour toutes les destinations, ou simplement le nom d'une page : offres, équipe, Quantic ID, Quantic Mail, téléchargements, contact.");
-    const presenter = () => dire("Je suis S.T.A.R.K., le guide de Quantic Sillage. Je vous fais visiter le site et je vous emmène où vous voulez, à la voix ou au clavier. Je suis un guide programmé qui fonctionne dans votre navigateur : je ne suis pas une intelligence artificielle et je n'enregistre rien.");
+    const presenter = () => dire("Je suis S.T.A.R.K., le guide de Quantic Sillage. Je vous fais visiter le site et je vous emmène où vous voulez, à la voix ou au clavier. Je suis un guide programmé qui fonctionne dans votre navigateur : je ne suis pas une intelligence artificielle et je n'enregistre rien. Ma voix est une voix de synthèse, enregistrée à l'avance.");
     function regler(cle, val) {
       prefs[cle] = val; local.set("qs-stark-" + cle, val ? "1" : "0"); majUI();
       if (cle === "voix") {
-        if (!val) { try { synth && synth.cancel(); } catch { /* rien */ } doc.classList.remove("qs-stark-parle"); niveau(0); }
+        if (!val) { if (sansVoix) sansVoix(); doc.classList.remove("qs-stark-parle"); niveau(0); }
         const enVisite = etat.visite >= 0 && !etat.pause;
         if (val && !enVisite) dire("Voix activée.");
         else signaler(val ? "Voix activée." : "Voix coupée : je réponds par écrit.");
@@ -508,6 +564,8 @@
       const cible = e.sel ? document.querySelector(e.sel) : null;
       if (cible) { await glisser(cible); if (!encore()) return; verrouiller(cible, titreDe(cible)); }
       if (e.act) action(e.act, true);
+      const apres = VISITE[etat.visite + 1];
+      if (apres) precharger(normChemin(apres.p) !== chemin() ? `Cap sur ${apres.nom || "la suite"}.` : typeof apres.t === "string" ? apres.t : "");
       const ok = await dire(typeof e.t === "function" ? e.t() : e.t);
       if (!ok) { if (mon === jeton) { etat.pause = true; sauver(); majUI(); } return; }
       if (!encore()) return;
@@ -757,6 +815,7 @@
       quandPret(() => setTimeout(() => {
         if (etat.vu) return;
         deplier(); dock.classList.add("is-eveil");
+        chargement.then(() => precharger([VISITE[0].t, "Je vous écoute. Dites par exemple « visite », « offres », « équipe » ou « carte »."]));
         voile = document.createElement("div"); voile.className = "qs-stark-voile"; voile.dataset.qsUi = "1";
         document.body.insertBefore(voile, dock);
         afficher("S.T.A.R.K. en ligne. Bonjour, je suis votre guide dans le nouveau monde d'Internet. Un geste pour commencer, ensuite je vous fais visiter le site à la voix : plus besoin de cliquer.");
