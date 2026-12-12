@@ -159,6 +159,8 @@
     };
     let entenduT = 0;
     const entendu = t => { heard.textContent = t; clearTimeout(entenduT); entenduT = setTimeout(() => { heard.textContent = ""; }, 6000); };
+    // Messages d'état (micro, réglages) : sur la ligne du bas si S.T.A.R.K. parle ou fait la visite, pour ne pas couper le sous-titre.
+    const signaler = t => (doc.classList.contains("qs-stark-parle") || (etat.visite >= 0 && !etat.pause)) ? entendu(t) : afficher(t);
     const niveau = v => orbe.style.setProperty("--lvl", v.toFixed(2));
     setInterval(() => { if (doc.classList.contains("qs-stark-parle")) niveau(0.15 + Math.random() * 0.75); }, 110);
 
@@ -237,12 +239,15 @@
         const suivant = () => {
           if (id !== parole) return finir(false);
           if (k >= morceaux.length) return finir(true);
+          if (!prefs.voix) return attendre(duree * 0.5).then(() => finir(true)); // voix coupée en cours de route
           const u = new SpeechSynthesisUtterance(morceaux[k++]);
           u.lang = "fr-FR"; if (voix) u.voice = voix;
           u.rate = 1.04; u.pitch = 0.9;
           u.onstart = () => { parti = true; if (sonBloque) debloquerSon(); doc.classList.add("qs-stark-parle"); majUI(); };
           u.onend = suivant;
           u.onerror = ev => {
+            // Voix coupée pendant la phrase : on continue en sous-titres (la visite ne s'arrête pas)
+            if ((ev.error === "interrupted" || ev.error === "canceled") && !prefs.voix && id === parole) return attendre(duree * 0.6).then(() => finir(true));
             if (ev.error === "interrupted" || ev.error === "canceled") return finir(false);
             if (ev.error === "not-allowed") bloquerSon();
             attendre(parti ? 250 : duree).then(() => finir(true));
@@ -277,10 +282,10 @@
         rec.onerror = ev => {
           if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
             etat.ecoute = false; sauver();
-            afficher("Micro non autorisé. Écrivez vos demandes avec le bouton ☰, ou autorisez le micro dans votre navigateur.");
+            signaler("Micro non autorisé. Écrivez vos demandes avec le bouton ☰, ou autorisez le micro dans votre navigateur.");
           } else if (ev.error !== "no-speech" && ev.error !== "aborted") {
             const t = Date.now(); echecs = echecs.filter(x => t - x < 20000); echecs.push(t);
-            if (echecs.length > 4) { etat.ecoute = false; sauver(); afficher("L'écoute est interrompue (service vocal du navigateur indisponible). Écrivez vos demandes avec le bouton ☰."); }
+            if (echecs.length > 4) { etat.ecoute = false; sauver(); signaler("L'écoute est interrompue (service vocal du navigateur indisponible). Écrivez vos demandes avec le bouton ☰."); }
           }
           majUI();
         };
@@ -331,8 +336,14 @@
     const presenter = () => dire("Je suis S.T.A.R.K., le guide de Quantic Sillage. Je vous fais visiter le site et je vous emmène où vous voulez, à la voix ou au clavier. Je suis un guide programmé qui fonctionne dans votre navigateur : je ne suis pas une intelligence artificielle et je n'enregistre rien.");
     function regler(cle, val) {
       prefs[cle] = val; local.set("qs-stark-" + cle, val ? "1" : "0"); majUI();
-      if (cle === "voix") { if (!val) taire(); afficher(val ? "Voix activée." : "Voix coupée : je réponds par écrit."); if (val) dire("Voix activée."); }
-      if (cle === "mains") afficher(val ? "Navigation au survol activée : gardez la souris une seconde sur un lien du menu pour y aller." : "Navigation au survol désactivée.");
+      if (cle === "voix") {
+        if (!val) { try { synth && synth.cancel(); } catch { /* rien */ } doc.classList.remove("qs-stark-parle"); niveau(0); }
+        const enVisite = etat.visite >= 0 && !etat.pause;
+        if (val && !enVisite) dire("Voix activée.");
+        else signaler(val ? "Voix activée." : "Voix coupée : je réponds par écrit.");
+        majUI();
+      }
+      if (cle === "mains") signaler(val ? "Navigation au survol activée : gardez la souris une seconde sur un lien du menu pour y aller." : "Navigation au survol désactivée.");
     }
     function eteindre() {
       jeton++; taire(); couperEcoute();
@@ -675,8 +686,8 @@
     }
     function basculerMicro() {
       if (!SR) return;
-      if (etat.ecoute) { couperEcoute(); afficher("Micro coupé."); }
-      else { etat.ecoute = true; etat.actif = true; sauver(); ecouter(); afficher("Je vous écoute."); }
+      if (etat.ecoute) { couperEcoute(); signaler("Micro coupé."); }
+      else { etat.ecoute = true; etat.actif = true; sauver(); ecouter(); signaler("Micro actif : je vous écoute."); }
     }
     dock.addEventListener("click", e => {
       const b = e.target.closest("[data-a]"); if (!b) return;
