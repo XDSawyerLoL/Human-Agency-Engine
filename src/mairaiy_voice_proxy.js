@@ -27,8 +27,22 @@ function bearer(req) {
   return header.toLowerCase().startsWith('bearer ') ? header.slice(7).trim() : '';
 }
 
-function cors(res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+const VOICE_ALLOWED_ORIGINS = new Set(
+  String(
+    process.env.VOICE_CORS_ORIGINS ||
+      'https://quanticsillage.com,https://www.quanticsillage.com,https://mediumorchid-badger-314305.hostingersite.com,http://localhost:3000,http://127.0.0.1:3000'
+  )
+    .split(',')
+    .map((v) => v.trim())
+    .filter(Boolean)
+);
+
+function cors(req, res) {
+  const origin = String(req?.headers?.origin || '');
+  if (origin && VOICE_ALLOWED_ORIGINS.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
   res.setHeader('Access-Control-Allow-Headers', 'authorization, content-type');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Cache-Control', 'no-store');
@@ -222,14 +236,18 @@ async function proxyUpstream(req, res, upstreamBase) {
 }
 
 export function installMairaiyVoiceProxy(app) {
-  app.get('/voice/status', async (_req, res) => {
-    cors(res);
+  app.get('/voice/status', async (req, res) => {
+    cors(req, res);
     res.json(await publicStatus());
   });
 
   app.use('/voice', async (req, res) => {
-    cors(res);
-    if (req.method === 'OPTIONS') return res.status(204).end();
+    cors(req, res);
+    if (req.method === 'OPTIONS') {
+      const origin = String(req.headers.origin || '');
+      if (origin && !VOICE_ALLOWED_ORIGINS.has(origin)) return res.status(403).end();
+      return res.status(204).end();
+    }
 
     const path = req.path || '/';
     const signature = `${String(req.method || 'GET').toUpperCase()} ${path}`;
