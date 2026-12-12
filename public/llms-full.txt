@@ -1,0 +1,44 @@
+# Quantic Sillage — Documentation complète vérifiée (llms-full.txt)
+
+- **Organisation :** Quantic Sillage (fondateur : Valentin HERN)
+- **Localisation :** Boulogne-Billancourt, Grand Paris, France
+- **Site officiel :** https://quanticsillage.com/
+- **Contact :** Helene.V@quanticsillage.com
+
+---
+
+## 1. Masterclass Vidéo IA Souveraine (0 €/mois d'API cloud)
+
+- **URL officielle :** https://quanticsillage.com/masterclass/
+- **Tarif fondateur :** 99 € net (paiement unique via Stripe ; TVA non applicable, art. 293 B du CGI ; accès à vie).
+- **Format :** 5 modules vidéo HD (environ 2 heures au total), expliqués face caméra et démontrés plein écran sur une station Windows RTX 3080 (10 Go VRAM) + Kit Windows téléchargeable immédiatement après paiement.
+- **Programme des 5 modules :**
+  1. **Module 01 (20 min) — Calibration modèles locaux & VRAM :** faire tourner Qwen 3.5/3.6, Gemma 4 et Mistral sur 8 à 12 Go de VRAM via Ollama et LM Studio.
+  2. **Module 02 (25 min) — Équipe d'agents cloisonnés :** architecture multi-agents locale (11 agents Hermes + Docker), contrats qualité vérifiés sans IA et validation humaine Zone ROUGE.
+  3. **Module 03 (25 min) — Distillation locale sous Windows :** moteur Quantic Skill-Distill (`SKILL.md`, `tests.json`, Keep/Rollback automatique et export dataset QLoRA 4-bit).
+  4. **Module 04 (25 min) — Studio visuel & diffusion 0 € :** génération visuelle locale sur GPU (ComfyUI + Reels MP4) et publication sur LinkedIn et X via Buffer Free.
+  5. **Module 05 (25 min) — Sécurité, prospection éthique RGPD & offre PME :** structurer une prestation d'installation IA locale pour cabinets et PME.
+- **Kit acheteur Windows inclus (`Quantic-Masterclass-Kit-Windows.zip`) :** moteur Quantic Skill-Distill, script QLoRA 4-bit, 3 skills universels vérifiés, checklists GPU/VRAM et guide de démarrage rapide.
+- **Transparence :** aucune promesse de chiffre d'affaires ni de revenu automatique ; les résultats dépendent de l'exécution de chacun.
+
+---
+
+## 2. Installation IA Locale Clé en Main pour PME & Cabinets
+
+- **URL officielle :** https://quanticsillage.com/plans/ et https://quanticsillage.com/services/
+- **Tarif indicatif :** de 1 500 € à 2 900 € HT sur devis (selon nombre de postes, intégrations et périmètre).
+- **Périmètre inclus :**
+  - Déploiement local Ollama / LM Studio adapté au matériel de l'entreprise (zéro envoi de données sensibles vers des API cloud tierces),
+  - Mise en place d'agents privés cloisonnés avec contrôle qualité et garde-fous humains,
+  - Configuration d'un studio visuel local et de skills métier sur mesure,
+  - Formation pratique de l'équipe (1h30) et documentation d'exploitation.
+- **Demande de cadrage :** https://quanticsillage.com/contact/ ou Helene.V@quanticsillage.com.
+
+---
+
+## 3. Quantic ID & Identity Vault
+
+- **URL officielle :** https://quanticsillage.com/quantic/
+- **Positionnement exact :** connexion sans mot de passe reposant sur un compagnon local Windows (**Identity Vault**) qui gère un profil éphémère différent par site, sans jamais envoyer la clé privée au serveur.
+- **Intégration pilote :** démonstration active sur https://swapp.tv/compte (SWAPP est une société partenaire appartenant au fondateur Valentin HERN).
+- **État de maturité transparent :** prototype fonctionnel en développement actif, sans certification ni audit indépendant externe à ce jour.

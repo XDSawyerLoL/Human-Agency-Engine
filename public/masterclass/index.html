@@ -44,6 +44,63 @@
     @media (max-width: 820px) { .mc-hero { grid-template-columns: 1fr; } }
     @media (max-width: 400px) { .mc-wrap { padding: 82px 14px 48px; } .mc-btn { width: 100%; } .mc-grid { grid-template-columns: 1fr; } }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Quantic Sillage",
+        "url": "https://quanticsillage.com/",
+        "email": "Helene.V@quanticsillage.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Boulogne-Billancourt",
+          "addressCountry": "FR"
+        }
+      },
+      {
+        "@type": "Course",
+        "name": "Masterclass Vidéo IA Souveraine (0 €/mois)",
+        "description": "Formation Vidéo HD en 5 modules face caméra et sur poste Windows RTX 3080 + Kit Windows complet (Quantic Skill-Distill, QLoRA 4-bit, 3 skills vérifiés).",
+        "url": "https://quanticsillage.com/masterclass/",
+        "inLanguage": "fr",
+        "provider": {
+          "@type": "Organization",
+          "name": "Quantic Sillage",
+          "sameAs": "https://quanticsillage.com/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "99",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://quanticsillage.com/masterclass/#acces"
+        }
+      },
+      {
+        "@type": "Service",
+        "name": "Installation IA Locale Clé en Main pour PME",
+        "description": "Déploiement local Ollama/LM Studio, agents privés cloisonnés, studio visuel GPU, skills métier et formation équipe 1h30.",
+        "provider": {
+          "@type": "Organization",
+          "name": "Quantic Sillage"
+        },
+        "areaServed": "FR",
+        "offers": {
+          "@type": "Offer",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": "1500",
+            "maxPrice": "2900",
+            "priceCurrency": "EUR"
+          },
+          "url": "https://quanticsillage.com/plans/"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="q-body q-premium">
 <div class="q-noise" aria-hidden="true"></div>

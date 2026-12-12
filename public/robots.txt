@@ -1,0 +1,22 @@
+# Quantic Sillage — Politique d'indexation classique et moteurs IA
+User-agent: *
+Allow: /
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://quanticsillage.com/sitemap.xml
+# Index structure pour agents IA : https://quanticsillage.com/llms.txt

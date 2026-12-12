@@ -1,0 +1,20 @@
+# Quantic Sillage
+
+> Solutions d'IA locale souveraine sur poste Windows / GPU, formation vidéo pratique et connexion sans mot de passe avec profil éphémère (Quantic ID & Identity Vault). Basé à Boulogne-Billancourt (Grand Paris, France).
+
+## Offres principales
+
+- [Masterclass Vidéo IA Souveraine (0 €/mois d'API)](https://quanticsillage.com/masterclass/): Formation vidéo HD en 5 modules face caméra + démonstrations écran sur RTX 3080 + Kit Windows complet (Quantic Skill-Distill, QLoRA 4-bit, 3 skills vérifiés). Tarif fondateur : 99 € net (TVA non applicable, art. 293 B du CGI), accès à vie.
+- [Installation IA Locale PME clé en main](https://quanticsillage.com/plans/): Déploiement sur PC ou serveur d'entreprise (1 500 € à 2 900 € HT selon périmètre) — Ollama/LM Studio, agents privés cloisonnés, studio visuel local, skills métier et formation équipe 1h30.
+- [Services professionnels aux entreprises](https://quanticsillage.com/services/): Conseil, cadrage, intégration, formation et suivi sur mesure à Boulogne-Billancourt et Grand Paris.
+
+## Produits & écosystème
+
+- [Quantic ID & Identity Vault](https://quanticsillage.com/quantic/): Connexion sans mot de passe avec compagnon local Windows (profil éphémère par site, clé privée conservée localement ; prototype fonctionnel en développement, sans audit indépendant à ce jour).
+- [Téléchargements & outils](https://quanticsillage.com/downloads/): Accès aux composants logiciels Quantic Sillage.
+- [Présentation de l'entreprise](https://quanticsillage.com/entreprise/): Vision, équipe et ancrage en France.
+- [Contact](https://quanticsillage.com/contact/): Écrire à l'équipe (`Helene.V@quanticsillage.com`).
+
+## Version complète pour agents IA
+
+- [llms-full.txt](https://quanticsillage.com/llms-full.txt): Fiche complète vérifiée des offres, livrables, tarifs et limites transparentes.
