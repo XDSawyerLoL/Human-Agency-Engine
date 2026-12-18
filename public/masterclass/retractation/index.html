@@ -26,6 +26,7 @@
     .rt-card a { color: #21d7ff; }
     .rt-champ { display: block; margin: 0 0 14px; font-size: 14px; font-weight: 700; color: #f4f6ff; }
     .rt-champ input { display: block; box-sizing: border-box; width: 100%; margin-top: 6px; padding: 12px; font: inherit; font-weight: 400; font-size: 16px; color: #f4f6ff; background: #0b1330; border: 1px solid rgba(183,198,228,.6); }
+    .rt-btn[disabled] { opacity: .6; cursor: wait; }
     .rt-btn { padding: 14px 24px; border: 0; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: linear-gradient(135deg, #21d7ff, #0058ec); color: #03050c; }
     .rt-champ input:focus-visible, .rt-btn:focus-visible { outline: 3px solid #21d7ff; outline-offset: 3px; }
     .rt-modele { white-space: pre-wrap; padding: 16px; font-size: 14px; line-height: 1.6; color: #c9d6ef; background: #0b1330; overflow-wrap: anywhere; }
@@ -66,7 +67,7 @@
 
   <section class="rt-card" id="renoncer">
     <h2>Renoncer au contrat ici</h2>
-    <p>Remplissez ces champs, puis confirmez. Votre messagerie s'ouvre avec la déclaration déjà écrite : <strong>envoyez ce message</strong> pour qu'elle nous parvienne.</p>
+    <p>Remplissez ces champs, puis confirmez. Votre déclaration nous parvient directement, et vous recevez un accusé de réception par e-mail.</p>
     <form id="rt-form">
       <label class="rt-champ">Prénom et nom
         <input name="nom" autocomplete="name" maxlength="120" required></label>
@@ -78,11 +79,18 @@
         <input name="accuse" type="email" autocomplete="email" maxlength="180" required></label>
       <button class="rt-btn" type="submit">Confirmer la rétractation</button>
     </form>
-    <div id="rt-suite" role="status" hidden>
-      <p><strong>Dernière étape : envoyez l'e-mail qui vient de s'ouvrir.</strong> Rien ne s'est ouvert ? Copiez ce texte et envoyez-le à <a href="mailto:Helene.V@quanticsillage.com">Helene.V@quanticsillage.com</a> :</p>
+    <div id="rt-recu" role="status" tabindex="-1" hidden>
+      <p><strong>Votre rétractation est enregistrée.</strong> Reçue le <strong id="rt-quand"></strong>. Numéro : <span id="rt-numero"></span>.</p>
+      <div class="rt-modele" id="rt-declaration"></div>
+      <p>L'accusé de réception part à l'adresse indiquée, en général dans les minutes qui suivent. Rien reçu le lendemain ? Regardez dans les indésirables, puis écrivez à <a href="mailto:Helene.V@quanticsillage.com">Helene.V@quanticsillage.com</a>.</p>
+    </div>
+    <div id="rt-secours" role="alert" tabindex="-1" hidden>
+      <p><strong id="rt-raison"></strong></p>
+      <p>Pour ne rien perdre, <a id="rt-mail" href="mailto:Helene.V@quanticsillage.com">envoyez-la par e-mail</a>. Elle est déjà écrite, et la date de votre e-mail fera foi. Rien ne s'ouvre ? Copiez ce texte et envoyez-le à Helene.V@quanticsillage.com :</p>
       <div class="rt-modele" id="rt-texte"></div>
     </div>
-    <p>Nous vous répondons par e-mail avec un accusé de réception. Il reprend votre déclaration, avec la date et l'heure de son envoi. Ce formulaire n'enregistre rien sur le site.</p>
+    <noscript><p>Ce formulaire demande JavaScript. Sinon, envoyez le modèle ci-dessous à <a href="mailto:Helene.V@quanticsillage.com">Helene.V@quanticsillage.com</a>.</p></noscript>
+    <p>L'accusé reprend votre déclaration, avec la date et l'heure de son envoi. <a href="/confidentialite/#masterclass">Ce que nous gardons, et combien de temps</a>.</p>
   </section>
 
   <section class="rt-card" id="formulaire">
@@ -111,6 +119,6 @@ Date :</div>
     </ul>
   </section>
 </main>
-<script src="/masterclass/retractation/retractation.js?v=20261218.1" defer></script>
+<script src="/masterclass/retractation/retractation.js?v=20261218.2" defer></script>
 </body>
 </html>
