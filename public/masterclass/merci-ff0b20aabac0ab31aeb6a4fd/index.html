@@ -24,6 +24,12 @@
     .tk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 24px; font-size: 15px; font-weight: 700; text-decoration: none; background: linear-gradient(135deg, #21d7ff, #0058ec); color: #03050c; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); margin-top: 10px; }
     .tk-btn:hover { opacity: .92; }
     .tk-meta { margin-top: 14px; font-size: 12px; color: #7e92ba; }
+    .rv-label { display: block; margin: 16px 0 6px; font-size: 13px; font-weight: 700; color: #f4f6ff; }
+    .rv-champ { width: 100%; box-sizing: border-box; padding: 12px; font: inherit; font-size: 16px; color: #f4f6ff; background: #0b1330; border: 1px solid rgba(33,215,255,.4); }
+    .rv-champ:focus-visible { outline: 2px solid #21d7ff; outline-offset: 2px; }
+    button.tk-btn { border: 0; cursor: pointer; font-family: inherit; margin-top: 18px; }
+    #rv-suite[hidden] { display: none; }
+    #rv-message { white-space: pre-wrap; background: #0b1330; padding: 14px; color: #dbe6ff; font: inherit; font-size: 14px; overflow-wrap: anywhere; }
     @media (max-width: 420px) { .tk-wrap { padding: 84px 14px 52px; } .tk-btn { width: 100%; } }
   </style>
 </head>
@@ -64,10 +70,31 @@
     </ol>
   </section>
 
+  <section class="tk-card" id="rendez-vous">
+    <h2>3. Réserver votre rendez-vous avec Valentin (30 min, inclus)</h2>
+    <p>Un rendez-vous individuel en direct, en visio avec partage d'écran, avec Valentin Hern, le fondateur, en personne. Vous avancez ensemble sur votre installation et vos questions. Un rendez-vous par inscription, du lundi au vendredi, le soir.</p>
+    <form id="rv-form">
+      <label class="rv-label" for="rv-un">Votre créneau préféré (heure de Paris)</label>
+      <select class="rv-champ" id="rv-un" required></select>
+      <label class="rv-label" for="rv-deux">Un deuxième choix</label>
+      <select class="rv-champ" id="rv-deux" required></select>
+      <label class="rv-label" for="rv-sujet">Ce que vous voulez régler pendant ces 30 minutes</label>
+      <textarea class="rv-champ" id="rv-sujet" rows="3" maxlength="500" required></textarea>
+      <button class="tk-btn" type="submit">Préparer ma demande</button>
+    </form>
+    <div id="rv-suite" hidden>
+      <p role="status">Votre messagerie s'ouvre avec le message prêt : il reste à l'envoyer depuis l'adresse utilisée pour votre paiement. Si rien ne s'ouvre, copiez ce message et envoyez-le à Helene.V@quanticsillage.com.</p>
+      <div id="rv-message"></div>
+      <button class="tk-btn" type="button" id="rv-copier">Copier le message</button>
+    </div>
+    <div class="tk-meta">Le créneau est réservé seulement quand vous recevez la confirmation par e-mail, avec le lien de la visio.</div>
+  </section>
+
   <section class="tk-card">
     <h2>Besoin d'aide ou facture personnalisée ?</h2>
     <p>Écrivez à <a href="mailto:Helene.V@quanticsillage.com" style="color:#21d7ff;">Helene.V@quanticsillage.com</a> en précisant l'adresse e-mail utilisée lors de votre paiement Stripe (et vos coordonnées société si vous souhaitez une facture au nom de votre entreprise).</p>
   </section>
 </main>
+<script src="/masterclass/rendez-vous.js?v=20261222.1" defer></script>
 </body>
 </html>
