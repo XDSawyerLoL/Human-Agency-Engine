@@ -839,4 +839,13 @@
     }
     if (etat.visite >= 0 && etat.pause) afficher("Visite en pause. Dites « continue » ou appuyez sur ▶ pour reprendre.");
   }
+  // Charge le suivi comportemental souverain (0 cookie, RGPD) sur les 40 pages du site
+  if (!window.__qsGrowthLoaded) {
+    try {
+      const s = document.createElement("script");
+      s.src = "/qs-growth.js?v=20261229.1";
+      s.defer = true;
+      document.head.appendChild(s);
+    } catch (_) {}
+  }
 })();

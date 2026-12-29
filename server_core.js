@@ -10,6 +10,7 @@ import { installQuanticIdentity, requireQuanticIdentity } from './src/quantic_id
 import { installMairaiyVoiceProxy } from './src/mairaiy_voice_proxy.js';
 import { installAgentVoiceMessages } from './src/agent_voice_messages.js';
 import { installVitrineLive } from './src/vitrine_live.js';
+import { installQsGrowthEngine } from './src/qs_growth_engine.js';
 import { EvidenceStore } from './src/store.js';
 import { collectWorldSignals } from './src/sources.js';
 import { collectBreadthSignals } from './src/breadth_sources.js';
@@ -77,6 +78,7 @@ installQuanticPulse(app);
 installVitrineLive(app); // vitrine publique du QG : état minimal poussé par le PC (jeton)
 installAgentVoiceMessages(app); // avant express.json global (64 ko) et la porte Quantic ID : depot public des messages vocaux
 app.use(express.json({ limit: '64kb' }));
+installQsGrowthEngine(app, { adminKey: config.adminRefreshKey || '' });
 installMairaiyVoiceProxy(app);
 installQuanticIdentity(app);
 app.use(requireQuanticIdentity);
